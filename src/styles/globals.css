@@ -1,0 +1,251 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import 'tailwindcss';
+@import './prose.css';
+
+/* Dark mode is driven by data-theme on <html> (set before paint in index.html). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens: raw values per theme                                 */
+/* ------------------------------------------------------------------ */
+:root {
+  --paper: #f7f4ee;
+  --paper-raised: #fffdf9;
+  --paper-sunken: #efebe3;
+  --ink: #17150f;
+  --ink-muted: #5e584d;
+  --ink-faint: #8a8376;
+  --rule: #e3ddd1;
+  --rule-strong: #cfc7b8;
+  --accent: #c2412d;
+  --accent-hover: #a83623;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6e1da;
+  --marker: #f3e3b5;
+  --success: #3f6b47;
+  --danger: #a4312a;
+  --danger-soft: #f6dedb;
+  --shadow-pop: 0 1px 2px rgb(23 21 15 / 0.06), 0 8px 24px -6px rgb(23 21 15 / 0.16);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --paper: #12110d;
+  --paper-raised: #1b1a15;
+  --paper-sunken: #0d0c0a;
+  --ink: #ede8dc;
+  --ink-muted: #a39c8c;
+  --ink-faint: #6f695d;
+  --rule: #2c2a23;
+  --rule-strong: #3d3a31;
+  --accent: #e2664f;
+  --accent-hover: #ec7d68;
+  --accent-ink: #12110d;
+  --accent-soft: #3a2019;
+  --marker: #4a3f22;
+  --success: #7fb08a;
+  --danger: #e07a70;
+  --danger-soft: #3a1d1a;
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tailwind theme: exposes tokens as utilities (bg-paper, text-ink…)   */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-marker: var(--marker);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --shadow-pop: var(--shadow-pop);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme {
+  /* Editorial type scale (fluid). Used as text-display, text-headline-xl … */
+  --text-display: clamp(2.75rem, 5.2vw + 1rem, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-headline-xl: clamp(2.25rem, 2.6vw + 1.2rem, 3.5rem);
+  --text-headline-xl--line-height: 1.06;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-l: clamp(1.75rem, 1.4vw + 1.1rem, 2.375rem);
+  --text-headline-l--line-height: 1.12;
+  --text-headline-l--letter-spacing: -0.015em;
+  --text-headline-m: clamp(1.3rem, 0.5vw + 1.15rem, 1.55rem);
+  --text-headline-m--line-height: 1.22;
+  --text-headline-m--letter-spacing: -0.01em;
+  --text-headline-s: 1.125rem;
+  --text-headline-s--line-height: 1.3;
+  --text-standfirst: clamp(1.2rem, 0.45vw + 1.08rem, 1.45rem);
+  --text-standfirst--line-height: 1.45;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  --breakpoint-xs: 26rem;
+  --container-measure: 68ch;
+  --container-wide: 77.5rem;
+  --container-content: 67.5rem;
+
+  --animate-fade-up: fade-up 0.32s var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base layer                                                          */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-feature-settings: 'kern', 'liga';
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: var(--marker);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    color: transparent; /* hide alt text flash while loading */
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Small editorial utilities                                           */
+/* ------------------------------------------------------------------ */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* An underline that draws in from the left on hover: used for text links. */
+@utility ink-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Headline links inside story cards. */
+@utility story-link {
+  transition: color 0.15s ease;
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility numerals {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

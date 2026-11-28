@@ -1,0 +1,244 @@
+/*
+ * Article typography. Applied to rendered story bodies (.prose-ink) and the
+ * editor surface, so what a writer sees is what a reader gets.
+ */
+.prose-ink {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.72;
+  color: var(--ink);
+  font-optical-sizing: auto;
+  overflow-wrap: break-word;
+}
+
+@media (width < 40rem) {
+  .prose-ink {
+    font-size: 1.125rem;
+    line-height: 1.68;
+  }
+}
+
+.prose-ink > * + * {
+  margin-top: 1.35em;
+}
+
+.prose-ink p {
+  text-wrap: pretty;
+}
+
+/* Drop cap on the very first paragraph of a story. */
+.prose-ink.has-dropcap > p:first-of-type::first-letter {
+  float: left;
+  font-size: 4.1em;
+  line-height: 0.82;
+  font-weight: 500;
+  padding: 0.07em 0.1em 0 0;
+  color: var(--ink);
+}
+
+.prose-ink h2 {
+  font-size: 1.6em;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  margin-top: 2em;
+}
+
+.prose-ink h3 {
+  font-size: 1.25em;
+  line-height: 1.3;
+  font-weight: 600;
+  margin-top: 1.8em;
+}
+
+.prose-ink h2 + *,
+.prose-ink h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose-ink a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.prose-ink a:hover {
+  color: var(--accent);
+}
+
+.prose-ink strong {
+  font-weight: 600;
+}
+
+.prose-ink ul,
+.prose-ink ol {
+  padding-left: 1.4em;
+}
+
+.prose-ink ul {
+  list-style: none;
+}
+
+.prose-ink ul > li {
+  position: relative;
+}
+
+.prose-ink ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1em;
+  top: 0.78em;
+  width: 0.38em;
+  height: 1px;
+  background: var(--ink-muted);
+}
+
+.prose-ink ol {
+  list-style: decimal;
+}
+
+.prose-ink ol > li::marker {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.prose-ink li + li {
+  margin-top: 0.45em;
+}
+
+.prose-ink li > p {
+  margin: 0;
+}
+
+/* Pull quote. */
+.prose-ink blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.1em 0 0.1em 1.1em;
+  font-size: 1.28em;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.prose-ink blockquote p + p {
+  margin-top: 0.6em;
+}
+
+/* Section break rendered as an asterism. */
+.prose-ink hr {
+  border: 0;
+  margin: 2.6em 0;
+  text-align: center;
+  height: auto;
+}
+
+.prose-ink hr::after {
+  content: '⁂';
+  font-size: 1.15em;
+  color: var(--ink-muted);
+  letter-spacing: 0.3em;
+}
+
+.prose-ink img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  background: var(--paper-sunken);
+}
+
+.prose-ink figure figcaption,
+.prose-ink img + em {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-style: normal;
+  color: var(--ink-muted);
+  margin-top: 0.6rem;
+}
+
+.prose-ink code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+.prose-ink pre {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--ink);
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 0;
+  tab-size: 2;
+}
+
+.prose-ink pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Syntax colours tuned to the paper/ink palette (highlight.js class names). */
+.prose-ink .hljs-comment,
+.prose-ink .hljs-quote {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+.prose-ink .hljs-keyword,
+.prose-ink .hljs-selector-tag,
+.prose-ink .hljs-built_in {
+  color: var(--accent);
+}
+.prose-ink .hljs-string,
+.prose-ink .hljs-attr,
+.prose-ink .hljs-template-tag {
+  color: var(--success);
+}
+.prose-ink .hljs-number,
+.prose-ink .hljs-literal,
+.prose-ink .hljs-type {
+  color: #8a5a12;
+}
+[data-theme='dark'] .prose-ink .hljs-number,
+[data-theme='dark'] .prose-ink .hljs-literal,
+[data-theme='dark'] .prose-ink .hljs-type {
+  color: #d9a85b;
+}
+.prose-ink .hljs-title,
+.prose-ink .hljs-title.function_,
+.prose-ink .hljs-property {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Editor-specific: placeholder text for empty nodes (TipTap). */
+.prose-ink .is-editor-empty:first-child::before,
+.prose-ink p.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--ink-faint);
+  pointer-events: none;
+  height: 0;
+}
+
+.prose-ink.ProseMirror {
+  outline: none;
+  min-height: 40vh;
+}
+
+.prose-ink.ProseMirror img.ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
