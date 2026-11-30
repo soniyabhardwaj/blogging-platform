@@ -1,11 +1,13 @@
 /*
  * Article typography. Applied to rendered story bodies (.prose-ink) and the
  * editor surface, so what a writer sees is what a reader gets.
+ * Body copy is set in the sans for clean, even reading; the serif carries
+ * headings, the drop cap and pull quotes, giving each story an editorial voice.
  */
 .prose-ink {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  line-height: 1.72;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.75;
   color: var(--ink);
   font-optical-sizing: auto;
   overflow-wrap: break-word;
@@ -13,8 +15,8 @@
 
 @media (width < 40rem) {
   .prose-ink {
-    font-size: 1.125rem;
-    line-height: 1.68;
+    font-size: 1.0625rem;
+    line-height: 1.7;
   }
 }
 
@@ -33,7 +35,13 @@
   line-height: 0.82;
   font-weight: 500;
   padding: 0.07em 0.1em 0 0;
-  color: var(--ink);
+  font-family: var(--font-serif);
+  color: var(--accent);
+}
+
+.prose-ink h2,
+.prose-ink h3 {
+  font-family: var(--font-serif);
 }
 
 .prose-ink h2 {
@@ -117,6 +125,7 @@
 
 /* Pull quote. */
 .prose-ink blockquote {
+  font-family: var(--font-serif);
   border-left: 2px solid var(--accent);
   padding: 0.1em 0 0.1em 1.1em;
   font-size: 1.28em;
@@ -209,7 +218,7 @@
 .prose-ink .hljs-number,
 .prose-ink .hljs-literal,
 .prose-ink .hljs-type {
-  color: #8a5a12;
+  color: #8a5f1f;
 }
 [data-theme='dark'] .prose-ink .hljs-number,
 [data-theme='dark'] .prose-ink .hljs-literal,

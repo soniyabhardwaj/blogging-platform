@@ -1,4 +1,4 @@
-import type { SeedArticle } from './types';
+import type { SeedArticle } from './types.ts';
 
 export const productivityArticles: SeedArticle[] = [
   {
@@ -13,8 +13,6 @@ export const productivityArticles: SeedArticle[] = [
     cover: '1499750310107-5fef28a66643',
     coverAlt: 'A laptop, notebook and coffee mug on a wooden desk by a window',
     publishedAt: '2026-11-15T07:30:00.000Z',
-    likes: 1047,
-    views: 14320,
     html: `
 <p>The popular image of focused work is a cabin: no internet, a stack of books, months of uninterrupted thought. It is a lovely image and an unhelpful one, because almost nobody can do it. Most knowledge workers have meetings, children, colleagues in other time zones and a manager who reasonably expects replies.</p>
 <p>Over the past two years, my lab has studied how people with ordinary, interrupted schedules still manage to do their most demanding work. The answer was less romantic and more practical than I expected.</p>
@@ -45,8 +43,6 @@ export const productivityArticles: SeedArticle[] = [
     cover: '1506784983877-45594efa4cbe',
     coverAlt: 'A cup of coffee beside a paper planner with handwritten goals',
     publishedAt: '2026-10-25T08:00:00.000Z',
-    likes: 655,
-    views: 9020,
     html: `
 <p>The weekly review is one of the most recommended productivity habits and one of the most abandoned. In interviews, people describe the same arc: an enthusiastic start, an elaborate template, and a slow fade by week five.</p>
 <p>When we asked the people who kept the habit for over a year what they did differently, their answers were surprisingly consistent. Their reviews were short, honest and slightly boring.</p>
@@ -74,8 +70,6 @@ export const productivityArticles: SeedArticle[] = [
     cover: '1495364141860-b0d03eccd065',
     coverAlt: 'A hand holding a small white alarm clock against a pale background',
     publishedAt: '2026-10-02T18:00:00.000Z',
-    likes: 732,
-    views: 9870,
     html: `
 <p>In September I turned off every notification on my phone and laptop. Messages, email, calendar, news, all of it. I checked things on a schedule instead: three times a day for messages, twice for email. My on-call duties were handed to a colleague for the month.</p>
 <p>The first three days were uncomfortable. I kept picking up my phone to check a screen that had nothing new to tell me. By the end of the first week, that reflex had mostly gone.</p>

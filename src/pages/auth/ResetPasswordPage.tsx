@@ -24,7 +24,7 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <div className="container-page py-16">
-        <title>Reset link invalid · INKSPACE</title>
+        <title>Reset link invalid · INK & SOUL</title>
         <EmptyState
           eyebrow="Password reset"
           title="This reset link is incomplete"
@@ -52,7 +52,7 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <title>Choose a new password · INKSPACE</title>
+      <title>Choose a new password · INK & SOUL</title>
       <AuthLayout eyebrow="Password reset" title="Choose a new password." subtitle="Use at least 8 characters, with a letter and a number.">
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
           {formError && (

@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router';
 import { GuestOnly, RequireAuth } from '@/components/feedback/Guards';
 import { NotFoundPage, RouteErrorPage } from '@/components/feedback/ErrorPages';
 import { BareLayout, RootLayout } from '@/components/layout/RootLayout';
+import { PageLoader } from '@/components/ui/Spinner';
 
 /**
  * Every page is lazy-loaded: visiting the home page never downloads the
@@ -16,6 +17,8 @@ export const router = createBrowserRouter([
   {
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
+    // Shown while the first lazy page chunk loads on a fresh visit.
+    hydrateFallbackElement: <PageLoader />,
     children: [
       { index: true, lazy: page(() => import('@/pages/HomePage')) },
       { path: 'explore', lazy: page(() => import('@/pages/ExplorePage')) },
@@ -39,6 +42,7 @@ export const router = createBrowserRouter([
         element: <RequireAuth />,
         children: [
           { path: 'dashboard', lazy: page(() => import('@/pages/DashboardPage')) },
+          { path: 'notifications', lazy: page(() => import('@/pages/NotificationsPage')) },
           { path: 'saved', lazy: page(() => import('@/pages/SavedPage')) },
           { path: 'settings', lazy: page(() => import('@/pages/SettingsPage')) },
         ],
@@ -49,12 +53,14 @@ export const router = createBrowserRouter([
   {
     element: <BareLayout />,
     errorElement: <RouteErrorPage />,
+    hydrateFallbackElement: <PageLoader />,
     children: [
       {
         element: <RequireAuth />,
         children: [
-          { path: 'write', lazy: page(() => import('@/pages/EditorPage')) },
-          { path: 'write/:id', lazy: page(() => import('@/pages/EditorPage')) },
+          // One route with an optional id, so saving a new draft (/write → /write/:id)
+          // doesn't remount the editor and lose the writer's cursor.
+          { path: 'write/:id?', lazy: page(() => import('@/pages/EditorPage')) },
         ],
       },
     ],

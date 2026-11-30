@@ -1,11 +1,10 @@
 import { Search, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { TOPICS, getTopic, isTopicSlug } from '@/content/topics';
 import { ArticleFeed } from '@/features/articles/ArticleFeed';
-import { useDebounce } from '@/hooks';
 import { cn } from '@/lib/cn';
 import type { ArticleSort } from '@/types/domain';
 
@@ -29,32 +28,38 @@ export default function ExplorePage() {
   const sortParam = params.get('sort');
   const sort: ArticleSort = isSort(sortParam) ? sortParam : 'latest';
 
-  // Local input state, pushed to the URL 300 ms after typing stops.
+  // The input is local state, pushed to the URL 300 ms after typing stops.
   const [input, setInput] = useState(q);
-  const debounced = useDebounce(input, 300);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  // Keep the input in sync when the URL changes from elsewhere (e.g. header search, back button).
+  // Remember the last value *we* pushed. When the URL catches up to it, don't
+  // touch the input: the user may already have typed more. Only changes that
+  // come from elsewhere (header search, back button) overwrite the input.
+  const [pushedQ, setPushedQ] = useState<string | null>(null);
   const [lastQ, setLastQ] = useState(q);
   if (q !== lastQ) {
     setLastQ(q);
-    setInput(q);
+    if (q !== pushedQ) setInput(q);
   }
 
-  useEffect(() => {
-    const trimmed = debounced.trim();
-    if (trimmed === q) return;
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        if (trimmed) next.set('q', trimmed);
-        else next.delete('q');
-        return next;
-      },
-      { replace: true },
-    );
-    // Only react to the debounced value; q is read for comparison.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounced]);
+  const onSearchInput = (value: string) => {
+    setInput(value);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      const trimmed = value.trim();
+      setPushedQ(trimmed);
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (trimmed) next.set('q', trimmed);
+          else next.delete('q');
+          return next;
+        },
+        { replace: true },
+      );
+    }, 300);
+  };
 
   const update = (key: string, value: string | null) => {
     setParams((prev) => {
@@ -66,6 +71,7 @@ export default function ExplorePage() {
   };
 
   const clearAll = () => {
+    window.clearTimeout(timer.current);
     setInput('');
     setParams(new URLSearchParams());
   };
@@ -75,7 +81,7 @@ export default function ExplorePage() {
 
   return (
     <>
-      <title>{q ? `“${q}” · Search · INKSPACE` : 'Explore stories · INKSPACE'}</title>
+      <title>{q ? `“${q}” · Search · INK & SOUL` : 'Explore stories · INK & SOUL'}</title>
       <section className="border-b border-rule">
         <div className="container-page pt-12 pb-10 md:pt-16">
           <p className="eyebrow text-ink-muted">Explore</p>
@@ -91,7 +97,7 @@ export default function ExplorePage() {
                 id="explore-search"
                 type="search"
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => onSearchInput(e.target.value)}
                 placeholder="Search by title, writer, tag or keyword"
                 autoComplete="off"
                 className="h-14 w-full border-0 border-b-2 border-ink bg-transparent pr-10 pl-8 font-serif text-xl text-ink outline-none placeholder:text-ink-faint focus-visible:border-accent focus-visible:outline-none md:text-2xl [&::-webkit-search-cancel-button]:hidden"
@@ -99,7 +105,7 @@ export default function ExplorePage() {
               {input && (
                 <button
                   type="button"
-                  onClick={() => setInput('')}
+                  onClick={() => onSearchInput('')}
                   aria-label="Clear search"
                   className="absolute top-1/2 right-0 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-sm text-ink-muted hover:text-ink"
                 >

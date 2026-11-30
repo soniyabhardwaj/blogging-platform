@@ -1,4 +1,4 @@
-import { Bookmark, LayoutDashboard, LogOut, PenLine, Settings, UserRound } from 'lucide-react';
+import { Bell, Bookmark, LayoutDashboard, LogOut, PenLine, Settings, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { Avatar } from '@/components/ui/Avatar';
@@ -38,6 +38,9 @@ export function UserMenu() {
         )}
         <MenuItem icon={<LayoutDashboard />} onSelect={() => navigate('/dashboard')}>
           Your stories
+        </MenuItem>
+        <MenuItem icon={<Bell />} onSelect={() => navigate('/notifications')}>
+          Notifications
         </MenuItem>
         <MenuItem icon={<Bookmark />} onSelect={() => navigate('/saved')}>
           Saved

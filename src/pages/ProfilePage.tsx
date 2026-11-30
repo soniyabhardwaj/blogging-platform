@@ -11,13 +11,14 @@ import { ArticleFeed } from '@/features/articles/ArticleFeed';
 import { useAuthorDrafts } from '@/features/articles/hooks';
 import { useAuth } from '@/features/auth/auth-context';
 import { FollowButton } from '@/features/interactions/FollowButton';
+import { useFollowList } from '@/features/activity/hooks';
 import { useAuthorStats, useProfile } from '@/features/profile/hooks';
 import { cn } from '@/lib/cn';
 import { formatLongDate, timeAgo } from '@/lib/date';
 import { formatCount } from '@/lib/text';
 import type { Profile } from '@/types/domain';
 
-type Tab = 'stories' | 'drafts' | 'about';
+type Tab = 'stories' | 'drafts' | 'followers' | 'following' | 'about';
 
 export default function ProfilePage() {
   const { username } = useParams();
@@ -34,7 +35,7 @@ export default function ProfilePage() {
   if (!profile) {
     return (
       <div className="container-page py-16">
-        <title>Writer not found · INKSPACE</title>
+        <title>Writer not found · INK & SOUL</title>
         <EmptyState
           icon={<UserX size={20} />}
           eyebrow="Writer not found"
@@ -57,13 +58,16 @@ function ProfileView({ profile }: { profile: Profile }) {
   const isOwner = session?.userId === profile.id;
   const [params, setParams] = useSearchParams();
   const requested = params.get('tab') as Tab | null;
-  const tab: Tab = requested === 'about' || (requested === 'drafts' && isOwner) ? requested : 'stories';
+  const tab: Tab =
+    requested === 'about' || requested === 'followers' || requested === 'following' || (requested === 'drafts' && isOwner) ? requested : 'stories';
   const stats = useAuthorStats(profile.id);
   const drafts = useAuthorDrafts(profile.id, isOwner);
 
   const tabs: Array<{ id: Tab; label: string; count?: number }> = [
     { id: 'stories', label: 'Stories', count: stats.data?.published },
     ...(isOwner ? [{ id: 'drafts' as const, label: 'Drafts', count: stats.data?.drafts }] : []),
+    { id: 'followers', label: 'Followers', count: profile.followersCount },
+    { id: 'following', label: 'Following', count: profile.followingCount },
     { id: 'about', label: 'About' },
   ];
 
@@ -76,8 +80,8 @@ function ProfileView({ profile }: { profile: Profile }) {
 
   return (
     <>
-      <title>{`${profile.name} (@${profile.username}) · INKSPACE`}</title>
-      <meta name="description" content={profile.bio || `Stories by ${profile.name} on INKSPACE.`} />
+      <title>{`${profile.name} (@${profile.username}) · INK & SOUL`}</title>
+      <meta name="description" content={profile.bio || `Stories by ${profile.name} on INK & SOUL.`} />
 
       <header className="border-b border-rule">
         <div className="container-page grid gap-8 pt-12 pb-10 md:grid-cols-12 md:pt-16">
@@ -89,7 +93,7 @@ function ProfileView({ profile }: { profile: Profile }) {
                 @{profile.username}
                 {profile.headline && <> · {profile.headline}</>}
               </p>
-              {profile.bio && <p className="mt-4 max-w-xl font-serif text-[1.125rem] leading-relaxed text-ink">{profile.bio}</p>}
+              {profile.bio && <p className="mt-4 max-w-xl font-sans text-[1rem] leading-relaxed text-ink">{profile.bio}</p>}
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-sans text-[0.8125rem] text-ink-muted">
                 {profile.location && (
                   <li className="inline-flex items-center gap-1.5">
@@ -139,7 +143,7 @@ function ProfileView({ profile }: { profile: Profile }) {
         </div>
 
         <div className="container-page">
-          <div role="tablist" aria-label="Profile sections" className="-mb-px flex gap-6">
+          <div role="tablist" aria-label="Profile sections" className="scrollbar-none -mb-px flex gap-6 overflow-x-auto">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -150,7 +154,7 @@ function ProfileView({ profile }: { profile: Profile }) {
                 aria-controls={`panel-${t.id}`}
                 onClick={() => setParams(t.id === 'stories' ? {} : { tab: t.id }, { replace: true })}
                 className={cn(
-                  'border-b-2 py-3 font-sans text-sm font-medium transition-colors',
+                  'border-b-2 py-3 font-sans text-sm font-medium whitespace-nowrap transition-colors',
                   tab === t.id ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink',
                 )}
               >
@@ -215,9 +219,11 @@ function ProfileView({ profile }: { profile: Profile }) {
             )
           )}
 
+          {(tab === 'followers' || tab === 'following') && <FollowPanel kind={tab} profile={profile} />}
+
           {tab === 'about' && (
             <div className="space-y-6">
-              <p className="font-serif text-[1.2rem] leading-relaxed text-ink">
+              <p className="font-sans text-[1.0625rem] leading-relaxed text-ink">
                 {profile.bio || `${profile.name} hasn’t written a bio yet.`}
               </p>
               {stats.data && (
@@ -264,5 +270,37 @@ function ProfileSkeleton() {
         </div>
       </div>
     </div>
+  );
+}
+
+function FollowPanel({ kind, profile }: { kind: 'followers' | 'following'; profile: Profile }) {
+  const { data, isLoading, isError, error, refetch } = useFollowList(kind, profile.id, true);
+  if (isError) return <QueryError error={error} onRetry={() => refetch()} />;
+  if (isLoading) return <SkeletonText lines={4} />;
+  if (!data || data.length === 0) {
+    return (
+      <EmptyState
+        title={kind === 'followers' ? 'No followers yet' : 'Not following anyone yet'}
+        body={kind === 'followers' ? `When people follow ${profile.name.split(' ')[0]}, they’ll appear here.` : 'Writers they follow will appear here.'}
+      />
+    );
+  }
+  return (
+    <ul className="divide-y divide-rule border-y border-rule">
+      {data.map((p) => (
+        <li key={p.id} className="flex items-center gap-4 py-4">
+          <Link to={`/writers/${p.username}`} tabIndex={-1} aria-hidden="true">
+            <Avatar name={p.name} src={p.avatarUrl} size="md" alt="" />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <Link to={`/writers/${p.username}`} className="font-sans text-sm font-semibold text-ink hover:text-accent">
+              {p.name}
+            </Link>
+            <p className="truncate font-sans text-[0.8125rem] text-ink-muted">{p.headline || `@${p.username}`}</p>
+          </div>
+          <FollowButton profile={p} />
+        </li>
+      ))}
+    </ul>
   );
 }

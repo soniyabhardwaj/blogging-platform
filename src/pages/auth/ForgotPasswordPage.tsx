@@ -6,11 +6,11 @@ import { Link } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Field';
 import { forgotPasswordSchema, type ForgotPasswordValues } from '@/lib/validation';
-import { appMode, errorMessage, services } from '@/services';
+import { errorMessage, services } from '@/services';
 import { AuthLayout } from './AuthLayout';
 
 export default function ForgotPasswordPage() {
-  const [sent, setSent] = useState<{ email: string; demoLink?: string } | null>(null);
+  const [sent, setSent] = useState<{ email: string } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const {
     register,
@@ -21,8 +21,8 @@ export default function ForgotPasswordPage() {
   const onSubmit = async ({ email }: ForgotPasswordValues) => {
     setFormError(null);
     try {
-      const result = await services.auth.requestPasswordReset(email);
-      setSent({ email, demoLink: result.demoResetLink });
+      await services.auth.requestPasswordReset(email);
+      setSent({ email });
     } catch (error) {
       setFormError(errorMessage(error));
     }
@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <>
-      <title>Reset your password · INKSPACE</title>
+      <title>Reset your password · INK & SOUL</title>
       <AuthLayout
         eyebrow="Password reset"
         title={sent ? 'Check your inbox.' : 'Forgot your password?'}
@@ -53,22 +53,11 @@ export default function ForgotPasswordPage() {
                 If an account exists for <strong>{sent.email}</strong>, a reset link is on its way. It expires in 30 minutes.
               </p>
             </div>
-            {appMode === 'demo' && (
-              <div className="rounded-sm border border-dashed border-rule-strong p-5">
-                <p className="eyebrow text-accent">Demo mode</p>
-                {sent.demoLink ? (
-                  <>
-                    <p className="mt-2 font-sans text-sm text-ink-muted">No email is sent in demo mode. Here’s the link that would have arrived:</p>
-                    <Button asChild variant="secondary" size="sm" className="mt-3">
-                      <Link to={sent.demoLink}>Open reset link</Link>
-                    </Button>
-                  </>
-                ) : (
-                  <p className="mt-2 font-sans text-sm text-ink-muted">
-                    No demo account uses that email. (In Live mode we’d show the same message either way, so nobody can check which emails are registered.)
-                  </p>
-                )}
-              </div>
+            {import.meta.env.DEV && (
+              <p className="rounded-sm border border-dashed border-rule-strong p-4 font-sans text-sm text-ink-muted">
+                <strong className="text-ink">Running locally?</strong> No email provider is connected, so the reset link is printed in the
+                terminal where the server is running.
+              </p>
             )}
             <Button variant="ghost" size="sm" onClick={() => setSent(null)}>
               Use a different email

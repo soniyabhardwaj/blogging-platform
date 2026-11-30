@@ -71,3 +71,13 @@ export function formatCount(n: number): string {
 export function pluralize(n: number, singular: string, plural = `${singular}s`): string {
   return `${formatCount(n)} ${n === 1 ? singular : plural}`;
 }
+
+/** Lowercase letters, numbers and underscores only, max 24 characters. */
+export function normalizeUsername(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9_]/g, '')
+    .slice(0, 24);
+}

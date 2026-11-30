@@ -32,18 +32,18 @@ export function NewsletterForm({ tone = 'inverse' }: { tone?: 'inverse' | 'defau
 
   if (done) {
     return (
-      <div role="status" className={cn('flex items-start gap-3 font-sans', inverse ? 'text-paper' : 'text-ink')}>
-        <span className={cn('mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full', inverse ? 'bg-paper text-ink' : 'bg-ink text-paper')}>
+      <div role="status" className={cn('flex items-start gap-3 font-sans', inverse ? 'text-accent-ink' : 'text-ink')}>
+        <span className={cn('mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full', inverse ? 'bg-accent-ink text-accent' : 'bg-ink text-paper')}>
           <Check size={15} />
         </span>
         <div>
           <p className="font-medium">{done === 'subscribed' ? 'You’re on the list.' : 'You’re already subscribed.'}</p>
-          <p className={cn('mt-1 text-sm', inverse ? 'text-paper/70' : 'text-ink-muted')}>
+          <p className={cn('mt-1 text-sm', inverse ? 'text-accent-ink/85' : 'text-ink-muted')}>
             {done === 'subscribed'
-              ? 'The next Sunday Letter will arrive at the end of the week. (Demo mode: no email is actually sent.)'
-              : 'Good taste. The Sunday Letter will keep arriving as usual.'}
+              ? 'Your address is saved on the Sunday Letter list.'
+              : 'That address is already on the Sunday Letter list.'}
           </p>
-          <button type="button" onClick={() => setDone(null)} className={cn('mt-2 text-sm underline underline-offset-4', inverse ? 'text-paper/80 hover:text-paper' : 'text-ink-muted hover:text-ink')}>
+          <button type="button" onClick={() => setDone(null)} className={cn('mt-2 text-sm underline underline-offset-4', inverse ? 'text-accent-ink/90 hover:text-accent-ink' : 'text-ink-muted hover:text-ink')}>
             Subscribe another address
           </button>
         </div>
@@ -68,23 +68,23 @@ export function NewsletterForm({ tone = 'inverse' }: { tone?: 'inverse' | 'defau
           className={cn(
             'h-12 w-full rounded-sm border px-4 font-sans text-[0.9375rem] outline-none transition-colors',
             inverse
-              ? 'border-paper/30 bg-transparent text-paper placeholder:text-paper/50 focus-visible:border-paper'
+              ? 'border-accent-ink/45 bg-transparent text-accent-ink placeholder:text-accent-ink/70 focus-visible:border-accent-ink'
               : 'border-rule-strong bg-paper-raised text-ink placeholder:text-ink-faint focus-visible:border-ink',
-            errors.email && (inverse ? 'border-accent' : 'border-danger'),
+            errors.email && (inverse ? 'border-accent-ink' : 'border-danger'),
           )}
         />
         <Button
           type="submit"
           size="lg"
           loading={isSubmitting}
-          className={cn('shrink-0', inverse && 'bg-paper text-ink hover:bg-paper/85')}
+          className={cn('shrink-0', inverse && 'bg-accent-ink text-accent hover:bg-accent-ink/90')}
         >
           Subscribe
         </Button>
       </div>
       {errors.email && (
-        <p id="newsletter-error" role="alert" className={cn('mt-2 flex items-center gap-2 font-sans text-sm', inverse ? 'text-paper' : 'text-danger')}>
-          {inverse && <span aria-hidden="true" className="h-px w-4 bg-accent" />}
+        <p id="newsletter-error" role="alert" className={cn('mt-2 flex items-center gap-2 font-sans text-sm', inverse ? 'text-accent-ink' : 'text-danger')}>
+          {inverse && <span aria-hidden="true" className="h-px w-4 bg-accent-ink" />}
           {errors.email.message}
         </p>
       )}

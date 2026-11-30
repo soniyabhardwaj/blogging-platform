@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { PageLoader } from '@/components/ui/Spinner';
+import { ConnectionBanner } from './ConnectionBanner';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
@@ -21,6 +22,7 @@ export function RootLayout() {
   return (
     <>
       <SkipLink />
+      <ConnectionBanner />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="min-h-[70vh] pb-24 outline-none">
         <Suspense fallback={<PageLoader />}>

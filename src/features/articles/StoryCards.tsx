@@ -82,7 +82,7 @@ export function StoryRow({ article, showTopic = true }: { article: ArticleSummar
             {article.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 font-serif text-[1.05rem] leading-relaxed text-ink-muted max-sm:hidden">
+        <p className="mt-2 line-clamp-2 font-sans text-[0.9375rem] leading-relaxed text-ink-muted max-sm:hidden">
           {article.subtitle || article.excerpt}
         </p>
         <div className="mt-4 flex items-center gap-4 font-sans text-[0.8125rem] text-ink-muted">
@@ -166,7 +166,7 @@ export function StoryTile({ article, showTopic = true }: { article: ArticleSumma
             {article.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink-muted">{article.subtitle || article.excerpt}</p>
+        <p className="mt-2 line-clamp-3 font-sans text-[0.9375rem] leading-relaxed text-ink-muted">{article.subtitle || article.excerpt}</p>
         <Byline article={article} className="mt-4" />
       </div>
     </article>

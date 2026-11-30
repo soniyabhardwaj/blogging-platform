@@ -1,20 +1,22 @@
 import { Menu as MenuIcon, PenLine, Search } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { Kbd } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { useAuth } from '@/features/auth/auth-context';
-import { SearchDialog } from '@/features/explore/SearchDialog';
 import { ThemeToggle } from '@/features/theme/ThemeToggle';
 import { useHotkey, useScrolled } from '@/hooks';
 import { cn } from '@/lib/cn';
-import { DemoModeBadge } from './DemoModeBadge';
 import { Logo } from './Logo';
-import { MobileMenu } from './MobileMenu';
+import { NotificationBell } from './NotificationBell';
 import { UserMenu } from './UserMenu';
 
-export const NAV_LINKS = [
+// Loaded on first open: most visitors never need the code for these dialogs.
+const SearchDialog = lazy(() => import('@/features/explore/SearchDialog').then((m) => ({ default: m.SearchDialog })));
+const MobileMenu = lazy(() => import('./MobileMenu').then((m) => ({ default: m.MobileMenu })));
+
+const NAV_LINKS = [
   { to: '/explore', label: 'Explore' },
   { to: '/topics', label: 'Topics' },
   { to: '/about', label: 'About' },
@@ -24,12 +26,23 @@ export function SiteHeader() {
   const { status } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Once opened, keep the dialog mounted so its close animation and state work normally.
+  const [searchLoaded, setSearchLoaded] = useState(false);
+  const [menuLoaded, setMenuLoaded] = useState(false);
+  const openSearch = () => {
+    setSearchLoaded(true);
+    setSearchOpen(true);
+  };
+  const openMenu = () => {
+    setMenuLoaded(true);
+    setMenuOpen(true);
+  };
   const scrolled = useScrolled();
   const location = useLocation();
   const next = encodeURIComponent(location.pathname + location.search);
 
   // Press "/" anywhere (outside a text field) to search.
-  useHotkey('/', () => setSearchOpen(true));
+  useHotkey('/', openSearch);
 
   return (
     <header
@@ -41,7 +54,6 @@ export function SiteHeader() {
       <div className="container-page flex h-16 items-center gap-4">
         <div className="flex items-center gap-3">
           <Logo />
-          <DemoModeBadge />
         </div>
 
         <nav aria-label="Main" className="ml-6 hidden md:block">
@@ -67,7 +79,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
+            onClick={openSearch}
             className="hidden h-9 items-center gap-2 rounded-sm border border-rule-strong pr-1.5 pl-3 font-sans text-sm text-ink-muted transition-colors hover:border-ink hover:text-ink lg:inline-flex"
           >
             <Search size={15} aria-hidden="true" />
@@ -77,7 +89,7 @@ export function SiteHeader() {
           <IconButton
             label="Search"
             className="lg:hidden"
-            onClick={() => setSearchOpen(true)}
+            onClick={openSearch}
             icon={<Search size={19} strokeWidth={1.75} />}
           />
           <ThemeToggle />
@@ -90,6 +102,7 @@ export function SiteHeader() {
                   Write
                 </Link>
               </Button>
+              <NotificationBell />
               <div className="hidden md:block">
                 <UserMenu />
               </div>
@@ -110,7 +123,7 @@ export function SiteHeader() {
           <IconButton
             label="Open menu"
             className="md:hidden"
-            onClick={() => setMenuOpen(true)}
+            onClick={openMenu}
             icon={<MenuIcon size={20} strokeWidth={1.75} />}
             aria-expanded={menuOpen}
             showTooltip={false}
@@ -118,8 +131,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
-      <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} />
+      <Suspense fallback={null}>
+        {searchLoaded && <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />}
+        {menuLoaded && <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} />}
+      </Suspense>
     </header>
   );
 }

@@ -12,7 +12,7 @@ export default function TagPage() {
 
   return (
     <>
-      <title>{`#${tag} · INKSPACE`}</title>
+      <title>{`#${tag} · INK & SOUL`}</title>
       <header className="border-b border-rule">
         <div className="container-page pt-12 pb-10 md:pt-16">
           <Link to="/topics" className="eyebrow text-ink-muted hover:text-ink">

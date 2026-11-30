@@ -3,16 +3,9 @@
  * validation and the TypeScript type of the form values.
  */
 import { z } from 'zod';
-import { TOPIC_SLUGS } from '@/content/topics';
+import { TOPIC_SLUGS } from '../content/topics.ts';
 
-export function normalizeUsername(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9_]/g, '')
-    .slice(0, 24);
-}
+export { normalizeUsername } from './text.ts';
 
 const email = z.string().trim().min(1, 'Enter your email address.').email('Enter a valid email, like name@example.com.');
 

@@ -5,6 +5,9 @@ node_modules
 dist
 dist-ssr
 coverage
+test-results
+playwright-report
+blob-report
 *.tsbuildinfo
 
 # environment variables: never commit real keys
@@ -19,3 +22,6 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# local database & uploaded images
+.data

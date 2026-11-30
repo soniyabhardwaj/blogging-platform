@@ -1,4 +1,4 @@
-import type { SeedArticle } from './types';
+import type { SeedArticle } from './types.ts';
 
 export const designArticles: SeedArticle[] = [
   {
@@ -13,8 +13,6 @@ export const designArticles: SeedArticle[] = [
     cover: '1586717791821-3f44a563fa4c',
     coverAlt: 'Hand sketching wireframes on a tablet with a stylus',
     publishedAt: '2026-11-19T11:00:00.000Z',
-    likes: 873,
-    views: 11050,
     html: `
 <p>Open almost any app on its first day and you will find the same scene: a centred illustration of a person looking thoughtfully at a cloud, a heading that says "Nothing here yet," and a button. The scene is so common that we stopped seeing it. That is a shame, because the empty state is the only screen every single user is guaranteed to visit.</p>
 <h2>Three kinds of empty</h2>
@@ -51,8 +49,6 @@ export const designArticles: SeedArticle[] = [
     cover: '1513542789411-b6a5d4f31634',
     coverAlt: 'A row of coloured pencils lined up on a white surface',
     publishedAt: '2026-11-06T09:00:00.000Z',
-    likes: 1102,
-    views: 15830,
     html: `
 <p>Every term, a student asks me some version of the same question: "Which font should I use?" They expect a name. I give them a set of questions instead, which they find annoying for about a week and useful for the rest of their careers. These are those questions, lightly edited.</p>
 <h2>Start with the reading, not the brand</h2>
@@ -91,8 +87,6 @@ export const designArticles: SeedArticle[] = [
     cover: '1561070791-2526d30994b5',
     coverAlt: 'Printed colour swatch cards fanned out on a table',
     publishedAt: '2026-10-21T14:00:00.000Z',
-    likes: 694,
-    views: 8770,
     html: `
 <p>I once audited a product with fourteen shades of blue. Nobody had chosen fourteen. Each had arrived for a good reason, a hover state here, a link colour there, a chart series that needed to be "a bit different." Together they meant that blue no longer meant anything.</p>
 <h2>Name the job, not the hue</h2>

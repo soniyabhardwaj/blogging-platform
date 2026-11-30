@@ -1,4 +1,4 @@
-import type { SeedArticle } from './types';
+import type { SeedArticle } from './types.ts';
 
 export const cultureArticles: SeedArticle[] = [
   {
@@ -13,8 +13,6 @@ export const cultureArticles: SeedArticle[] = [
     cover: '1481627834876-b7833e8f5570',
     coverAlt: 'Long wooden library shelves lit by rows of hanging bulbs',
     publishedAt: '2026-11-27T06:00:00.000Z',
-    likes: 1873,
-    views: 24510,
     featured: true,
     html: `
 <p>I remember the specific pleasure of finding a website. Not being shown one, but finding it: following a link from a link from a link, arriving somewhere strange and particular, built by a single person who cared intensely about Portuguese tiles, or the history of the semicolon, or one species of moth. You bookmarked it. You went back on purpose.</p>
@@ -53,8 +51,6 @@ export const cultureArticles: SeedArticle[] = [
     cover: '1524995997946-a1c2e315a42f',
     coverAlt: 'A curved wall of tall bookshelves in a modern public library',
     publishedAt: '2026-11-09T09:30:00.000Z',
-    likes: 948,
-    views: 12210,
     html: `
 <p>On a wet Tuesday afternoon, the main reading room of the Lisbon municipal library holds a remarkable cross-section of the city. Students with laptops. Retirees with newspapers. A man repairing a radio with a tiny screwdriver. Two teenagers sharing headphones and a graphic novel. A young mother whose toddler is asleep in a pushchair beside the poetry shelves.</p>
 <p>Nobody is buying anything. Nobody is being asked to.</p>
@@ -79,8 +75,6 @@ export const cultureArticles: SeedArticle[] = [
     cover: '1518998053901-5348d3961a04',
     coverAlt: 'A quiet white gallery space with framed artworks on the walls',
     publishedAt: '2026-09-28T12:00:00.000Z',
-    likes: 381,
-    views: 4930,
     html: `
 <p>Studies of museum visitors have found that people spend, on average, well under half a minute in front of a work of art. Many of those seconds are spent reading the label or taking a photograph.</p>
 <p>Last month I tried an exercise a teacher once gave me: choose one painting and look at it for fifteen minutes without your phone. The first three minutes were restless. Around minute seven, the painting started to change. Colours I had read as flat began to separate. A figure I had not noticed appeared in the background.</p>

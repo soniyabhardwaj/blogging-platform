@@ -1,7 +1,7 @@
 /**
- * Service contracts. The UI depends on these interfaces only.
- * `services/demo` implements them with browser storage today; a Supabase
- * implementation can be added later without changing a single component.
+ * Service contracts. The UI depends on these interfaces only; `services/api`
+ * implements them against the INK & SOUL server. Swapping the backend (for
+ * example to a hosted database) means a new implementation, not new pages.
  */
 import type {
   Article,
@@ -13,6 +13,8 @@ import type {
   CommentThread,
   CommentWithAuthor,
   ContactMessage,
+  DailyStat,
+  Notification,
   Page,
   Profile,
   ProfileUpdate,
@@ -27,8 +29,8 @@ export interface AuthService {
   signUp(input: { name: string; email: string; password: string }): Promise<Session>;
   signIn(input: { email: string; password: string }): Promise<Session>;
   signOut(): Promise<void>;
-  /** Demo mode returns the reset link directly because no email is sent. */
-  requestPasswordReset(email: string): Promise<{ demoResetLink?: string }>;
+  /** Always resolves the same way, so it can't reveal which emails have accounts. */
+  requestPasswordReset(email: string): Promise<void>;
   resetPassword(input: { token: string; password: string }): Promise<void>;
 }
 
@@ -84,8 +86,16 @@ export interface EngagementService {
   sendContactMessage(message: ContactMessage): Promise<void>;
 }
 
+export interface ActivityService {
+  notifications(): Promise<{ items: Notification[]; unread: number }>;
+  markNotificationsRead(): Promise<void>;
+  followers(userId: string): Promise<Profile[]>;
+  following(userId: string): Promise<Profile[]>;
+  analytics(days: number): Promise<DailyStat[]>;
+}
+
 export interface Services {
-  mode: 'demo' | 'live';
+  activity: ActivityService;
   auth: AuthService;
   profiles: ProfileService;
   articles: ArticleService;
@@ -93,8 +103,4 @@ export interface Services {
   comments: CommentService;
   media: MediaService;
   engagement: EngagementService;
-  /** Demo only: restore seed data. */
-  resetDemoData?: () => Promise<void>;
-  /** Subscribe to data changes made in another tab. */
-  onExternalChange?: (listener: () => void) => () => void;
 }

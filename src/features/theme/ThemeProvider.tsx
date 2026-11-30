@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ThemeContext, type ResolvedTheme, type ThemePreference } from './theme-context';
 
-const STORAGE_KEY = 'inkspace:theme';
+const STORAGE_KEY = 'inkandsoul:theme';
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 function readPreference(): ThemePreference {

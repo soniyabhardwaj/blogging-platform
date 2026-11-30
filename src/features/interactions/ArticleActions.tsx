@@ -1,5 +1,6 @@
 import { Bookmark, Heart, Link2, Mail, MessageCircle, Share2 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
+import * as m from 'motion/react-m';
 import { toast } from 'sonner';
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/Menu';
 import { Tip } from '@/components/ui/Tooltip';
@@ -7,6 +8,9 @@ import { cn } from '@/lib/cn';
 import { formatCount } from '@/lib/text';
 import type { ArticleWithAuthor } from '@/types/domain';
 import { useRequireSignIn, useToggleBookmark, useToggleLike, useViewerState } from './hooks';
+
+/** Framer Motion's animation features load on demand (LazyMotion keeps them out of the main bundle). */
+const loadMotionFeatures = () => import('@/lib/motion-features').then((mod) => mod.default);
 
 const actionClass =
   'inline-flex h-10 items-center gap-1.5 rounded-sm px-2.5 font-sans text-sm text-ink-muted transition-colors hover:bg-ink/[0.05] hover:text-ink disabled:opacity-50';
@@ -29,7 +33,9 @@ export function LikeButton({ article }: { article: ArticleWithAuthor }) {
           like.mutate(!liked);
         }}
       >
-        <motion.span
+        <LazyMotion features={loadMotionFeatures} strict>
+          <MotionConfig reducedMotion="user">
+        <m.span
           key={liked ? 'on' : 'off'}
           initial={{ scale: liked ? 0.6 : 1 }}
           animate={{ scale: 1 }}
@@ -37,7 +43,9 @@ export function LikeButton({ article }: { article: ArticleWithAuthor }) {
           className="inline-flex"
         >
           <Heart size={19} strokeWidth={1.75} fill={liked ? 'currentColor' : 'none'} aria-hidden="true" />
-        </motion.span>
+        </m.span>
+          </MotionConfig>
+        </LazyMotion>
         <span className="numerals">{formatCount(article.likesCount)}</span>
       </button>
     </Tip>

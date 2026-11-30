@@ -1,4 +1,6 @@
-# INKSPACE: Architecture & Implementation Plan
+# INK & SOUL: Architecture & Implementation Plan
+
+> **2026-11-29:** sections §2 (Demo/Live modes) and §8 (Supabase schema) describe the original plan. The live implementation is the Node.js + SQLite server in `server/` (see D13–D17 and the README).
 
 > Status: **Phase 1, approved** (2026-11-28). This is the reference document for every later phase.
 > When a decision changes, update this file in the same commit as the code.
@@ -14,14 +16,30 @@
 | D3 | **Demo + Live dual mode** behind one service interface. Demo is built first and fully functional. | Approved |
 | D4 | Supabase setup is guided step by step in Phase 3. Only the publishable (anon) key ever reaches the browser. | Approved |
 | D5 | App lives directly in `D:\blogging-platform` | Approved |
-| D6 | Server data goes through TanStack Query in components, not React Router loaders (see §6.3) | Proposed default |
-| D7 | Article content is stored as **TipTap JSON**, rendered to sanitized HTML for reading | Proposed default |
+| D6 | Server data goes through TanStack Query in components, not React Router loaders (see §6.3) | Implemented |
+| D7 | ~~TipTap JSON~~ → Article content is stored as **sanitized HTML** (DOMPurify on save *and* render). Rendering JSON would pull TipTap into the reading page; HTML keeps `/stories/*` light | Changed in Phase 2 |
+| D8 | Demo images are resized in the browser and stored as data URLs (not IndexedDB); a full disk shows a friendly `quota` error | Phase 2 |
+| D9 | Editor uses one optional route `write/:id?`, so the first autosave can change the URL without remounting the editor | Phase 2 |
+| D10 | Published stories never autosave; changes go live only on **Update**. Drafts autosave 1.5 s after typing stops | Phase 2 |
+| D11 | Added routes beyond the original map: `/topics`, `/tags/:tag`, `/about`, `/contact`. Dashboard is a single page (stats + story table); notifications and analytics charts move to the Supabase phase | Phase 2 |
+| D12 | Framer Motion loads lazily (`LazyMotion`) and only where used; the reading progress bar uses a passive scroll listener instead | Phase 2 |
+| D13 | **Demo mode removed; real backend added** (2026-11-29). The brief asked for no fake functionality and secure authorization, so a Node.js server with SQLite (`node:sqlite`) replaced browser storage. No new external services; the same service interfaces are kept, with `services/api` as the implementation | Implemented |
+| D14 | Supabase dropped for now: a self-contained server needs no third-party account and keeps all security logic visible in the repo (`server/auth.ts`). A hosted database remains possible behind the same interfaces | Decided |
+| D15 | Zod schemas in `src/lib/validation.ts` are shared by forms and the server, so client and server rules can't drift apart | Implemented |
+| D16 | Fabricated metrics removed: every like, follow, response and read count comes from real rows | Implemented |
+| D17 | New palette (ivory, ink, terracotta, sand, sage) with AA-safe "-text" variants; body copy in Instrument Sans, headlines in Newsreader | Implemented |
+
+### Phase 2 status (2026-11-28)
+
+Built and verified in Demo mode: every page in the route map, auth (signup, login, reset, guards), discovery (search, filters, sort, infinite scroll), the reading experience, the editor with publishing, likes, bookmarks, follows, comments, the dashboard, saved stories, settings, About and Contact.
+Verification: `tsc` and ESLint clean, 18 Vitest unit tests, and 39 Playwright end-to-end tests against the production build, which fail on any console error.
+Not yet built: the Supabase Live mode (Phase 3), notifications, analytics charts and bookmark collections.
 
 ---
 
 ## 1. Product summary
 
-INKSPACE is a reading and publishing platform. Readers discover stories, follow writers, like, bookmark
+INK & SOUL is a reading and publishing platform. Readers discover stories, follow writers, like, bookmark
 and comment. Writers draft in a distraction-free editor, publish, and track how their work performs.
 
 **Primary users**
@@ -69,7 +87,7 @@ except for `useAppMode()`, which only drives the "Demo mode" badge and demo-only
 
 | Concern | Demo implementation |
 |---|---|
-| Persistence | `localStorage` under versioned keys `inkspace:v1:<collection>`. A schema version bump re-seeds safely. |
+| Persistence | `localStorage` under versioned keys `inkandsoul:v1:<collection>`. A schema version bump re-seeds safely. |
 | Uploaded images | IndexedDB (via `idb-keyval`), shown through object URLs. localStorage is too small for images. |
 | Auth | Local accounts. Passwords are salted and hashed with Web Crypto (SHA-256). They are **labelled as not real security**, just enough to avoid storing plaintext. A one-click "Explore with the demo account" button is included. |
 | Password reset | No email is sent. The UI says so and shows the reset link in-app, clearly marked *Demo*. |
@@ -88,7 +106,7 @@ The README includes a feature-by-mode table so nobody can mistake demo for backe
 |---|---|---|
 | `VITE_SUPABASE_URL` | `.env.local` | Yes, it's public |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | `.env.local` | **Yes, by design.** The publishable key (shown as the "anon" key on older projects) is meant to be public. Security comes from Row Level Security in the database. |
-| Supabase **secret / service_role** key | Supabase dashboard only | **Never.** It must not be given a `VITE_` prefix, put in the repo, or appear in frontend code. INKSPACE doesn't need it at all. |
+| Supabase **secret / service_role** key | Supabase dashboard only | **Never.** It must not be given a `VITE_` prefix, put in the repo, or appear in frontend code. INK & SOUL doesn't need it at all. |
 
 - Vite only exposes variables that start with `VITE_`, and **everything it exposes is bundled into public JavaScript**.
 - `.env`, `.env.local` and `.env.*.local` are git-ignored from the first commit. Only `.env.example` (with empty values) is committed.
@@ -410,7 +428,7 @@ Filters, sort, search, tabs and dashboard range all live in the query string. Th
 and survive refresh. Search typing is debounced (300 ms) and uses `replace` so history doesn't fill with keystrokes.
 
 ### 6.6 Document metadata
-React 19 hoists `<title>` and `<meta>` rendered anywhere. Each page sets its title (`Story title · INKSPACE`)
+React 19 hoists `<title>` and `<meta>` rendered anywhere. Each page sets its title (`Story title · INK & SOUL`)
 and description. Articles use their SEO title and description from the editor.
 
 ---

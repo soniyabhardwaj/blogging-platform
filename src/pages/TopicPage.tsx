@@ -17,7 +17,7 @@ export default function TopicPage() {
 
   return (
     <>
-      <title>{`${topic.name} · INKSPACE`}</title>
+      <title>{`${topic.name} · INK & SOUL`}</title>
       <meta name="description" content={topic.description} />
       <header className="border-b border-rule">
         <div className="container-page pt-12 pb-10 md:pt-16 md:pb-14">

@@ -11,44 +11,70 @@
 /* ------------------------------------------------------------------ */
 /* Design tokens: raw values per theme                                 */
 /* ------------------------------------------------------------------ */
+/*
+ * Palette: warm ivory #F3EBDD · deep ink #24211D · terracotta #B84E35 ·
+ * muted sand #D6B78A · sage #65766A.
+ * Terracotta and sage are used at full strength for fills, large type and
+ * decoration; slightly deeper "-text" variants keep small text at WCAG AA
+ * contrast (≥ 4.5:1) on ivory.
+ */
 :root {
-  --paper: #f7f4ee;
-  --paper-raised: #fffdf9;
-  --paper-sunken: #efebe3;
-  --ink: #17150f;
-  --ink-muted: #5e584d;
-  --ink-faint: #8a8376;
-  --rule: #e3ddd1;
-  --rule-strong: #cfc7b8;
-  --accent: #c2412d;
-  --accent-hover: #a83623;
+  --paper: #f3ebdd;
+  --paper-raised: #faf5ec;
+  --paper-sunken: #eae0ce;
+  --ink: #24211d;
+  --ink-muted: #5f574c;
+  --ink-faint: #8c8172;
+  --rule: #ddd0ba;
+  --rule-strong: #c7b699;
+  --accent: #b84e35;
+  --accent-text: #9c4029;
+  --accent-hover: #9c4029;
   --accent-ink: #ffffff;
-  --accent-soft: #f6e1da;
-  --marker: #f3e3b5;
-  --success: #3f6b47;
-  --danger: #a4312a;
-  --danger-soft: #f6dedb;
-  --shadow-pop: 0 1px 2px rgb(23 21 15 / 0.06), 0 8px 24px -6px rgb(23 21 15 / 0.16);
+  --accent-soft: #f0ddd0;
+  --sand: #d6b78a;
+  --sand-soft: #e9dcc3;
+  --sage: #65766a;
+  --sage-soft: #dfe3d8;
+  --marker: #e6d2ae;
+  --success: #4f6153;
+  --danger: #962f2f;
+  --danger-soft: #f3dcd6;
+  /* "Press": the deep-ink surface used by the footer in both themes. */
+  --press: #24211d;
+  --press-ink: #f3ebdd;
+  --press-muted: #b3a894;
+  --press-rule: #3b362f;
+  --shadow-pop: 0 1px 2px rgb(36 33 29 / 0.06), 0 10px 28px -8px rgb(36 33 29 / 0.2);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --paper: #12110d;
-  --paper-raised: #1b1a15;
-  --paper-sunken: #0d0c0a;
-  --ink: #ede8dc;
-  --ink-muted: #a39c8c;
-  --ink-faint: #6f695d;
-  --rule: #2c2a23;
-  --rule-strong: #3d3a31;
-  --accent: #e2664f;
-  --accent-hover: #ec7d68;
-  --accent-ink: #12110d;
-  --accent-soft: #3a2019;
-  --marker: #4a3f22;
-  --success: #7fb08a;
+  --paper: #1a1815;
+  --paper-raised: #23201b;
+  --paper-sunken: #13110e;
+  --ink: #f0e7d8;
+  --ink-muted: #ada290;
+  --ink-faint: #776e60;
+  --rule: #34302a;
+  --rule-strong: #47413a;
+  --accent: #d9714f;
+  --accent-text: #e38463;
+  --accent-hover: #e58a6b;
+  --accent-ink: #1a1815;
+  --accent-soft: #3a2219;
+  --sand: #c9a877;
+  --sand-soft: #2f281d;
+  --sage: #8fa394;
+  --sage-soft: #222a24;
+  --marker: #4a3e2a;
+  --success: #9db3a1;
   --danger: #e07a70;
   --danger-soft: #3a1d1a;
+  --press: #0f0e0c;
+  --press-ink: #f0e7d8;
+  --press-muted: #a39885;
+  --press-rule: #2a2620;
   --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -67,6 +93,15 @@
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-sand: var(--sand);
+  --color-sand-soft: var(--sand-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-press: var(--press);
+  --color-press-ink: var(--press-ink);
+  --color-press-muted: var(--press-muted);
+  --color-press-rule: var(--press-rule);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-marker: var(--marker);

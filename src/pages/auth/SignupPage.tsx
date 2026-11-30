@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
@@ -10,7 +10,7 @@ import { useAuth } from '@/features/auth/auth-context';
 import { cn } from '@/lib/cn';
 import { safeRedirect } from '@/lib/safeRedirect';
 import { passwordRules, signupSchema, type SignupValues } from '@/lib/validation';
-import { appMode, errorMessage, isAppError } from '@/services';
+import { errorMessage, isAppError } from '@/services';
 import { AuthLayout } from './AuthLayout';
 
 export default function SignupPage() {
@@ -22,7 +22,7 @@ export default function SignupPage() {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<SignupValues>({
@@ -30,13 +30,13 @@ export default function SignupPage() {
     defaultValues: { name: '', email: '', password: '' },
     mode: 'onTouched',
   });
-  const password = watch('password');
+  const password = useWatch({ control, name: 'password' });
 
   const onSubmit = async (values: SignupValues) => {
     setFormError(null);
     try {
       await signUp(values);
-      toast.success(`Welcome to INKSPACE, ${values.name.split(' ')[0]}.`, {
+      toast.success(`Welcome to INK & SOUL, ${values.name.split(' ')[0]}.`, {
         description: 'Add a photo and a short bio so readers know who you are.',
       });
       const next = params.get('next');
@@ -49,9 +49,9 @@ export default function SignupPage() {
 
   return (
     <>
-      <title>Create your account · INKSPACE</title>
+      <title>Create your account · INK & SOUL</title>
       <AuthLayout
-        eyebrow="Join INKSPACE"
+        eyebrow="Join INK & SOUL"
         title="Write something worth reading."
         subtitle="Free to read, free to write. Follow writers you trust, save stories for later and publish when you’re ready."
         footer={
@@ -97,11 +97,9 @@ export default function SignupPage() {
           <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>
             Create account
           </Button>
-          {appMode === 'demo' && (
-            <p className="font-sans text-xs leading-relaxed text-ink-muted">
-              Demo mode: your account is stored in this browser only and never leaves your device.
-            </p>
-          )}
+          <p className="font-sans text-xs leading-relaxed text-ink-muted">
+            Your password is stored only as a secure scrypt hash; nobody, including us, can read it.
+          </p>
         </form>
       </AuthLayout>
     </>

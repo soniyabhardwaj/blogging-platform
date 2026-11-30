@@ -11,6 +11,9 @@ export interface AuthContextValue {
   signIn: (input: { email: string; password: string }) => Promise<void>;
   signUp: (input: { name: string; email: string; password: string }) => Promise<void>;
   signOut: () => Promise<void>;
+  /** True when the server couldn't be reached (after retries). */
+  connectionError: boolean;
+  retryConnection: () => void;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);

@@ -37,7 +37,7 @@ export default function ArticlePage() {
   if (!article) {
     return (
       <div className="container-page py-16">
-        <title>Story not found · INKSPACE</title>
+        <title>Story not found · INK & SOUL</title>
         <EmptyState
           icon={<FileWarning size={20} />}
           eyebrow="Story not found"
@@ -89,7 +89,7 @@ function ArticleView({ article }: { article: ArticleWithAuthor }) {
 
   return (
     <>
-      <title>{`${article.seoTitle || article.title} · INKSPACE`}</title>
+      <title>{`${article.seoTitle || article.title} · INK & SOUL`}</title>
       <meta name="description" content={article.seoDescription || article.subtitle || article.excerpt} />
       <meta property="og:title" content={article.seoTitle || article.title} />
       <meta property="og:description" content={article.seoDescription || article.subtitle} />
@@ -206,7 +206,7 @@ function AuthorCard({ article }: { article: ArticleWithAuthor }) {
           {author.name}
         </Link>
         {author.headline && <p className="mt-1 font-sans text-sm text-ink-muted">{author.headline}</p>}
-        {author.bio && <p className="mt-3 font-serif text-[1.05rem] leading-relaxed text-ink">{author.bio}</p>}
+        {author.bio && <p className="mt-3 font-sans text-[0.9375rem] leading-relaxed text-ink">{author.bio}</p>}
         <p className="mt-3 font-sans text-[0.8125rem] text-ink-muted">{formatCount(author.followersCount)} followers</p>
       </div>
       <FollowButton profile={author} />

@@ -1,4 +1,4 @@
-import type { TopicSlug } from '@/types/domain';
+import type { TopicSlug } from '../../types/domain.ts';
 
 export interface SeedArticle {
   id: string;
@@ -12,8 +12,6 @@ export interface SeedArticle {
   cover: string;
   coverAlt: string;
   publishedAt: string;
-  likes: number;
-  views: number;
   featured?: boolean;
   html: string;
 }

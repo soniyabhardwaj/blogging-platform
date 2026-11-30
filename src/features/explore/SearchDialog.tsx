@@ -44,7 +44,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]" />
         <Dialog.Content className="fixed top-[8vh] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 overflow-hidden rounded-md border border-rule bg-paper-raised shadow-pop data-[state=open]:animate-fade-up">
-          <Dialog.Title className="sr-only">Search INKSPACE</Dialog.Title>
+          <Dialog.Title className="sr-only">Search INK & SOUL</Dialog.Title>
           <Dialog.Description className="sr-only">Search stories by title, writer, tag or keyword.</Dialog.Description>
           <form onSubmit={submit} role="search" className="flex items-center gap-3 border-b border-rule px-4">
             <Search size={19} className="shrink-0 text-ink-muted" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import type { Comment } from '@/types/domain';
+import type { Comment } from '../types/domain.ts';
 
 type SeedComment = Omit<Comment, 'editedAt' | 'deleted'>;
 

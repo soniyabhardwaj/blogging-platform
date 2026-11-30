@@ -1,12 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MotionConfig } from 'motion/react';
 import { Tooltip } from 'radix-ui';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Toaster } from 'sonner';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { ThemeProvider } from '@/features/theme/ThemeProvider';
 import { useTheme } from '@/features/theme/theme-context';
-import { isAppError, services } from '@/services';
+import { isAppError } from '@/services';
 
 function createQueryClient() {
   return new QueryClient({
@@ -39,25 +38,16 @@ function ThemedToaster() {
   );
 }
 
-/** Refresh cached data when another browser tab changes demo data. */
-function ExternalChangeSync({ client }: { client: QueryClient }) {
-  useEffect(() => services.onExternalChange?.(() => void client.invalidateQueries()), [client]);
-  return null;
-}
-
 export function AppProviders({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
-          <MotionConfig reducedMotion="user">
-            <Tooltip.Provider delayDuration={350}>
-              {children}
-              <ThemedToaster />
-              <ExternalChangeSync client={queryClient} />
-            </Tooltip.Provider>
-          </MotionConfig>
+          <Tooltip.Provider delayDuration={350}>
+            {children}
+            <ThemedToaster />
+          </Tooltip.Provider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

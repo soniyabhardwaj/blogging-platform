@@ -1,4 +1,4 @@
-import type { Topic, TopicSlug } from '@/types/domain';
+import type { Topic, TopicSlug } from '../types/domain.ts';
 
 export const TOPICS: Topic[] = [
   {

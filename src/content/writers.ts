@@ -1,11 +1,11 @@
-import { unsplash } from '@/lib/images';
-import type { Profile } from '@/types/domain';
+import { unsplash } from '../lib/images.ts';
+import type { Profile } from '../types/domain.ts';
 
 /**
  * Fictional writers used as seed content. Portraits are Unsplash photos used
  * under the Unsplash License; names and biographies are invented.
  */
-type SeedWriter = Omit<Profile, 'followersCount' | 'followingCount'> & { baseFollowers: number };
+export type SeedWriter = Omit<Profile, 'followersCount' | 'followingCount'>;
 
 const avatar = (id: string) => `${unsplash(id)}?w=240&h=240&fit=crop&crop=faces&q=72&auto=format`;
 
@@ -20,7 +20,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Bristol, UK',
     links: { website: 'https://example.com/lena', twitter: 'lenamarsh', github: 'lenamarsh' },
     joinedAt: '2025-02-11T09:00:00.000Z',
-    baseFollowers: 2140,
   },
   {
     id: 'u-theo',
@@ -32,7 +31,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Lagos & London',
     links: { github: 'theoadebayo', linkedin: 'theoadebayo' },
     joinedAt: '2024-11-03T09:00:00.000Z',
-    baseFollowers: 5310,
   },
   {
     id: 'u-priya',
@@ -44,7 +42,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Toronto',
     links: { website: 'https://example.com/tallyhall', twitter: 'priyabuilds' },
     joinedAt: '2025-01-20T09:00:00.000Z',
-    baseFollowers: 3870,
   },
   {
     id: 'u-marcus',
@@ -56,7 +53,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Stockholm',
     links: { linkedin: 'marcuslindqvist', website: 'https://example.com/marcus' },
     joinedAt: '2024-09-14T09:00:00.000Z',
-    baseFollowers: 6120,
   },
   {
     id: 'u-ines',
@@ -68,7 +64,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Lisbon',
     links: { website: 'https://example.com/ines' },
     joinedAt: '2025-03-02T09:00:00.000Z',
-    baseFollowers: 4480,
   },
   {
     id: 'u-samuel',
@@ -80,7 +75,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Accra',
     links: { twitter: 'samokoro', linkedin: 'samuelokoro' },
     joinedAt: '2025-04-18T09:00:00.000Z',
-    baseFollowers: 2960,
   },
   {
     id: 'u-adaeze',
@@ -92,7 +86,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Amsterdam',
     links: { website: 'https://example.com/adaeze', twitter: 'adaezetype' },
     joinedAt: '2025-01-07T09:00:00.000Z',
-    baseFollowers: 3390,
   },
   {
     id: 'u-julian',
@@ -104,7 +97,6 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Austin, TX',
     links: { linkedin: 'julianreyes', twitter: 'julianops' },
     joinedAt: '2025-05-09T09:00:00.000Z',
-    baseFollowers: 1780,
   },
   {
     id: 'u-nora',
@@ -116,13 +108,5 @@ export const SEED_WRITERS: SeedWriter[] = [
     location: 'Melbourne',
     links: {},
     joinedAt: '2025-06-22T09:00:00.000Z',
-    baseFollowers: 210,
   },
 ];
-
-/** The demo account signs in as Lena so visitors can immediately edit real stories. */
-export const DEMO_ACCOUNT = {
-  email: 'demo@inkspace.app',
-  password: 'inkspace-demo',
-  userId: 'u-lena',
-};

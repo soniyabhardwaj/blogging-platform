@@ -1,4 +1,4 @@
-import { Bookmark, LayoutDashboard, LogOut, PenLine, Settings, UserRound, X } from 'lucide-react';
+import { Bell, Bookmark, LayoutDashboard, LogOut, PenLine, Settings, UserRound, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import type { ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
@@ -95,6 +95,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
                     <SheetLink to={`/writers/${profile.username}`} icon={<UserRound size={17} />} onClick={close}>Your profile</SheetLink>
                   )}
                   <SheetLink to="/dashboard" icon={<LayoutDashboard size={17} />} onClick={close}>Your stories</SheetLink>
+                  <SheetLink to="/notifications" icon={<Bell size={17} />} onClick={close}>Notifications</SheetLink>
                   <SheetLink to="/saved" icon={<Bookmark size={17} />} onClick={close}>Saved</SheetLink>
                   <SheetLink to="/settings" icon={<Settings size={17} />} onClick={close}>Settings</SheetLink>
                   <li>

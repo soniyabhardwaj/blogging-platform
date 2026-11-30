@@ -25,7 +25,7 @@ export default function TopicsPage() {
 
   return (
     <>
-      <title>Topics & tags · INKSPACE</title>
+      <title>Topics & tags · INK & SOUL</title>
       <header className="container-page border-b border-rule pt-12 pb-10 md:pt-16">
         <p className="eyebrow text-ink-muted">Topics & tags</p>
         <h1 className="mt-4 max-w-3xl font-serif text-headline-xl font-medium text-ink">Every story has a desk. Start with the one you care about.</h1>

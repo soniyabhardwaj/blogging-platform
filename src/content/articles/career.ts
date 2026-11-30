@@ -1,4 +1,4 @@
-import type { SeedArticle } from './types';
+import type { SeedArticle } from './types.ts';
 
 export const careerArticles: SeedArticle[] = [
   {
@@ -13,8 +13,6 @@ export const careerArticles: SeedArticle[] = [
     cover: '1531482615713-2afd69097998',
     coverAlt: 'Two colleagues discussing work in front of a laptop',
     publishedAt: '2026-11-26T09:00:00.000Z',
-    likes: 921,
-    views: 12940,
     html: `
 <p>I have sat on the interviewer's side of the table for about six hundred technical interviews. The most common mistake I saw was not a lack of skill. It was candidates describing their projects the way a README does: here is what it does, here are the technologies, here is a list of features.</p>
 <p>That answer is accurate and almost entirely unhelpful, because an interviewer cannot hire a README. They are trying to imagine you on their team, on a Tuesday, stuck on something hard.</p>
@@ -47,8 +45,6 @@ export const careerArticles: SeedArticle[] = [
     cover: '1521737604893-d14cc237f11d',
     coverAlt: 'A team gathered around a table in a bright office meeting room',
     publishedAt: '2026-10-31T10:30:00.000Z',
-    likes: 476,
-    views: 6650,
     html: `
 <p>In every company I have worked at, there were people whose real job was larger than their title. You could spot them by the queue: colleagues stopping by their desk, a steady stream of "quick question" messages, their name coming up in meetings they did not attend.</p>
 <p>Formal promotions eventually caught up with almost all of them. But the promotion was a recognition of something that had already happened.</p>
@@ -72,8 +68,6 @@ export const careerArticles: SeedArticle[] = [
     cover: '1545235617-9465d2a55698',
     coverAlt: 'Hand holding a phone in front of a laptop showing mobile app designs',
     publishedAt: '2026-10-08T09:00:00.000Z',
-    likes: 812,
-    views: 10200,
     html: `
 <p>When I review portfolios, the most common pattern is a grid of twelve projects, each with a screenshot and a list of technologies. It is the visual equivalent of answering "tell me about yourself" by reading your CV aloud.</p>
 <p>A strong portfolio makes one argument, such as "I build interfaces that are fast, accessible and genuinely pleasant to use," and then uses two or three projects as evidence.</p>

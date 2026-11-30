@@ -1,11 +1,11 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
-import { buttonClasses } from '@/components/ui/Button';
+import { buttonClasses } from '@/components/ui/buttonStyles';
 
 function ErrorLayout({ code, title, body, actions }: { code: string; title: string; body: ReactNode; actions: ReactNode }) {
   return (
     <section className="container-page flex min-h-[70vh] flex-col justify-center py-24">
-      <p className="eyebrow text-accent">{code}</p>
+      <p className="eyebrow text-accent-text">{code}</p>
       <h1 className="mt-5 max-w-3xl font-serif text-display font-medium text-ink">{title}</h1>
       <div className="mt-6 max-w-xl font-serif text-standfirst text-ink-muted">{body}</div>
       <div className="mt-10 flex flex-wrap gap-3">{actions}</div>
@@ -16,7 +16,7 @@ function ErrorLayout({ code, title, body, actions }: { code: string; title: stri
 export function NotFoundPage() {
   return (
     <>
-      <title>Page not found · INKSPACE</title>
+      <title>Page not found · INK & SOUL</title>
       <ErrorLayout
         code="Error 404"
         title="This page went to press without us."
@@ -76,7 +76,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, Boundar
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    if (import.meta.env.DEV) console.error('INKSPACE crashed:', error, info.componentStack);
+    if (import.meta.env.DEV) console.error('INK & SOUL crashed:', error, info.componentStack);
   }
 
   render() {
@@ -84,10 +84,10 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, Boundar
     return (
       <div className="flex min-h-dvh items-center justify-center bg-paper p-8 text-center">
         <div className="max-w-md">
-          <p className="eyebrow text-accent">Something broke</p>
-          <h1 className="mt-4 font-serif text-headline-l font-medium text-ink">INKSPACE hit an unexpected error.</h1>
+          <p className="eyebrow text-accent-text">Something broke</p>
+          <h1 className="mt-4 font-serif text-headline-l font-medium text-ink">INK & SOUL hit an unexpected error.</h1>
           <button type="button" onClick={() => window.location.assign('/')} className={buttonClasses('primary', 'lg', 'mt-8')}>
-            Reload INKSPACE
+            Reload INK & SOUL
           </button>
         </div>
       </div>

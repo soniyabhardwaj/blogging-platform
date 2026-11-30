@@ -67,7 +67,7 @@ export function useInView<T extends Element>(onEnter: () => void, { enabled = tr
   return ref;
 }
 
-/** Reading progress 0–1 for an element (used by the article progress bar). */
+/** True once the page has scrolled past `threshold` px (used for the header border). */
 export function useScrolled(threshold = 8) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {

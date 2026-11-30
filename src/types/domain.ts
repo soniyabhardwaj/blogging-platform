@@ -1,6 +1,6 @@
 /**
  * Domain types: the shapes the UI works with.
- * Services (demo today, Supabase later) must return exactly these shapes,
+ * The server (server/) returns exactly these shapes,
  * so components never depend on how or where data is stored.
  */
 
@@ -161,4 +161,22 @@ export interface ContactMessage {
   email: string;
   topic: 'general' | 'writing' | 'partnership' | 'support';
   message: string;
+}
+
+export type NotificationType = 'like' | 'comment' | 'reply' | 'follow';
+
+/** Derived from real activity rows (likes, comments, follows) on the server. */
+export interface Notification {
+  id: string;
+  type: NotificationType;
+  actor: Profile;
+  article: { id: string; slug: string; title: string } | null;
+  createdAt: string;
+  unread: boolean;
+}
+
+export interface DailyStat {
+  day: string;
+  views: number;
+  likes: number;
 }

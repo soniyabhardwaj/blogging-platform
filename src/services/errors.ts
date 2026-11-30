@@ -10,7 +10,7 @@ export type AppErrorCode =
 
 /**
  * The single error type every service throws. Components never parse raw
- * Supabase or browser errors; they read `code` and show friendly copy.
+ * server or browser errors; they read `code` and show friendly copy.
  */
 export class AppError extends Error {
   readonly code: AppErrorCode;
@@ -34,7 +34,7 @@ const FALLBACK: Record<AppErrorCode, string> = {
   not_found: 'We couldn’t find what you were looking for.',
   validation: 'Some details need another look.',
   conflict: 'That’s already taken.',
-  quota: 'Your browser storage is full. Try a smaller image or reset demo data in Settings.',
+  quota: 'That file is too large. Please choose an image under 8 MB.',
   network: 'We couldn’t reach the server. Check your connection and try again.',
   unknown: 'Something went wrong on our side. Please try again.',
 };

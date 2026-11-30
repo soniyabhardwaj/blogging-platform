@@ -1,4 +1,4 @@
-import type { SeedArticle } from './types';
+import type { SeedArticle } from './types.ts';
 
 export const technologyArticles: SeedArticle[] = [
   {
@@ -13,8 +13,6 @@ export const technologyArticles: SeedArticle[] = [
     cover: '1504639725590-34d0984388bd',
     coverAlt: 'Reading glasses resting in front of two monitors showing code',
     publishedAt: '2026-11-24T08:30:00.000Z',
-    likes: 1284,
-    views: 18420,
     html: `
 <p>Every engineering team I have joined has had a story about the database. Not the database they use now, but the one before, the one somebody picked during an exciting quarter because it promised effortless scale, flexible schemas, or a query language that read like English. The stories always end the same way: a long weekend, a migration script with a name like <code>final_final_v3</code>, and a quiet agreement never to talk about it at all-hands.</p>
 <p>I have been on the wrong end of four of those weekends. This is what I believe now, and why.</p>
@@ -64,8 +62,6 @@ export const technologyArticles: SeedArticle[] = [
     cover: '1517694712202-14dd9538aa97',
     coverAlt: 'A laptop showing source code on a bright desk beside a small plant',
     publishedAt: '2026-11-12T10:00:00.000Z',
-    likes: 642,
-    views: 9310,
     html: `
 <p>Fieldnote is a notebook for ecologists. Our users count birds on Scottish islands and measure soil in valleys where the nearest cell tower is a rumour. For them, "offline mode" is not an edge case. It is the main case, and connectivity is the occasional treat.</p>
 <p>Three of us rebuilt the app around that fact last spring. Here is what changed in how we think.</p>
@@ -104,8 +100,6 @@ export const technologyArticles: SeedArticle[] = [
     cover: '1555066931-4365d14bab8c',
     coverAlt: 'A laptop on a dark desk displaying colourful code in an editor',
     publishedAt: '2026-10-29T09:15:00.000Z',
-    likes: 517,
-    views: 7240,
     html: `
 <p>We had a meeting last year where a product manager asked, reasonably, why the checkout page took six seconds to become interactive on her mid-range phone. Nobody in the room could answer. We knew the bundle was "big," but nobody owned the number, and so nobody had decided it.</p>
 <p>That is the problem. Bundle size is rarely chosen. It accumulates, one convenient dependency at a time, until it becomes a feature nobody asked for: slowness.</p>

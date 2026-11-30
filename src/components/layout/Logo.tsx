@@ -1,23 +1,32 @@
 import { Link } from 'react-router';
 import { cn } from '@/lib/cn';
 
-/** Wordmark: serif small caps with a single vermilion ink dot. */
+/**
+ * Wordmark: "INK & SOUL" in spaced serif capitals, with the ampersand set in
+ * italic vermilion: the one flourish that joins craft (ink) and voice (soul).
+ */
 export function Logo({ className, size = 'md' }: { className?: string; size?: 'md' | 'xl' }) {
   return (
     <Link
       to="/"
-      aria-label="INKSPACE home"
+      aria-label="INK & SOUL home"
       className={cn(
-        'inline-flex items-baseline font-serif font-semibold tracking-[0.14em] text-ink',
-        size === 'md' ? 'text-[1.18rem]' : 'text-[clamp(3rem,12vw,9rem)] leading-none tracking-[0.06em]',
+        'inline-flex items-baseline font-serif font-semibold whitespace-nowrap text-ink',
+        size === 'md' ? 'text-[1.12rem] tracking-[0.16em]' : 'text-[clamp(3rem,12vw,9rem)] leading-none tracking-[0.06em]',
         className,
       )}
     >
-      INKSPACE
+      <span aria-hidden="true">INK</span>
       <span
         aria-hidden="true"
-        className={cn('ml-0.5 inline-block rounded-full bg-accent', size === 'md' ? 'h-1.5 w-1.5' : 'h-[0.12em] w-[0.12em]')}
-      />
+        className={cn(
+          'font-normal tracking-normal text-accent italic',
+          size === 'md' ? 'mx-[0.3em] text-[1.3em] leading-none' : 'mx-[0.15em]',
+        )}
+      >
+        &amp;
+      </span>
+      <span aria-hidden="true">SOUL</span>
     </Link>
   );
 }

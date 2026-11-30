@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MessageCircle, MoreHorizontal, Pencil, Reply, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Link, useLocation } from 'react-router';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
@@ -112,10 +112,10 @@ function CommentForm({
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     formState: { errors },
   } = useForm<CommentValues>({ resolver: zodResolver(commentSchema), defaultValues: { body: '' } });
-  const body = watch('body');
+  const body = useWatch({ control, name: 'body' });
 
   const onSubmit = async (values: CommentValues) => {
     await create.mutateAsync({ body: values.body, parentId });
@@ -251,7 +251,7 @@ function CommentItem({
           </div>
         </div>
       ) : (
-        <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed whitespace-pre-line text-ink sm:ml-11">{comment.body}</p>
+        <p className="mt-3 font-sans text-[0.9688rem] leading-relaxed whitespace-pre-line text-ink sm:ml-11">{comment.body}</p>
       )}
 
       {canReply && mode === 'view' && session && (

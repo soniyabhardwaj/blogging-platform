@@ -7,7 +7,7 @@ import type { ArticleStatus, TopicSlug } from '@/types/domain';
 /** Topic label in the editorial "eyebrow" style. Links to the topic page. */
 export function TopicLabel({ topic, className, asLink = true }: { topic: TopicSlug; className?: string; asLink?: boolean }) {
   const name = getTopic(topic)?.name ?? topic;
-  const classes = cn('eyebrow text-accent', className);
+  const classes = cn('eyebrow text-accent-text', className);
   return asLink ? (
     <Link to={`/topics/${topic}`} className={cn(classes, 'transition-colors hover:text-ink')}>
       {name}

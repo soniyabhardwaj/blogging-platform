@@ -1,4 +1,4 @@
-import type { SeedArticle } from './types';
+import type { SeedArticle } from './types.ts';
 
 export const startupArticles: SeedArticle[] = [
   {
@@ -13,8 +13,6 @@ export const startupArticles: SeedArticle[] = [
     cover: '1522202176988-66273c2fd55f',
     coverAlt: 'Three colleagues laughing together around laptops at a café table',
     publishedAt: '2026-11-21T07:45:00.000Z',
-    likes: 1536,
-    views: 21600,
     html: `
 <p>When we started Tallyhall, I believed what most technical founders believe: if the product is good enough, people will find it. We built for five months. We wrote a launch post. We got four hundred upvotes, nine sign-ups and zero paying customers.</p>
 <p>Our first ten customers came from a different place entirely. Here is where, and what I would do differently.</p>
@@ -58,8 +56,6 @@ export const startupArticles: SeedArticle[] = [
     cover: '1460925895917-afdab827c52f',
     coverAlt: 'A laptop displaying an analytics dashboard with charts',
     publishedAt: '2026-11-03T13:30:00.000Z',
-    likes: 588,
-    views: 8120,
     html: `
 <p>"Default alive" is the question of whether, at current growth and spending, a company reaches profitability before the money runs out. Every founder I have worked with knows the phrase. Fewer than half could tell me, on a random Tuesday, which side of the line they were on.</p>
 <p>The problem is rarely the maths. A competent runway model fits on one spreadsheet tab. The problem is that the spreadsheet gets updated before board meetings and ignored in between.</p>
@@ -88,8 +84,6 @@ export const startupArticles: SeedArticle[] = [
     cover: '1503387762-592deb58ef4e',
     coverAlt: 'Two people drawing over an architectural blueprint',
     publishedAt: '2026-10-14T08:00:00.000Z',
-    likes: 403,
-    views: 5480,
     html: `
 <p>Every quarter, startups produce beautiful roadmaps: coloured bars across a timeline, each labelled with a feature. By week three, half the bars have moved. By week six, nobody remembers why the remaining ones were there.</p>
 <p>We now write a one-page memo before we touch a roadmap. It has four short sections: what we believe about our customers right now, what we are betting on this quarter, what we are explicitly not doing, and how we will know if we were wrong.</p>
