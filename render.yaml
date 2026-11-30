@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ink-and-soul
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: HOST
+        value: 0.0.0.0
+    # To persist SQLite data and uploaded images across deploys/restarts,
+    # upgrade `plan` to `starter` and uncomment the disk & path env vars below:
+    # disk:
+    #   name: ink-and-soul-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    #   DATABASE_PATH: /data/ink-and-soul.db
+    #   UPLOADS_DIR: /data/uploads
