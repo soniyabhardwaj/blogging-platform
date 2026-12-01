@@ -42,7 +42,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   return (
     <Dialog.Root open={open} onOpenChange={(o) => (o ? onOpenChange(o) : close())}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-press/60" />
         <Dialog.Content className="fixed top-[8vh] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 overflow-hidden rounded-md border border-rule bg-paper-raised shadow-pop data-[state=open]:animate-fade-up">
           <Dialog.Title className="sr-only">Search INK & SOUL</Dialog.Title>
           <Dialog.Description className="sr-only">Search stories by title, writer, tag or keyword.</Dialog.Description>
@@ -57,7 +57,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               className="h-14 w-full bg-transparent font-sans text-base text-ink outline-none placeholder:text-ink-faint focus-visible:outline-none"
             />
             {isFetching && <Spinner size={16} className="text-ink-muted" />}
-            <Dialog.Close aria-label="Close search" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:bg-ink/[0.06] hover:text-ink">
+            <Dialog.Close aria-label="Close search" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:bg-accent-soft hover:text-ink">
               <X size={17} />
             </Dialog.Close>
           </form>
@@ -92,7 +92,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                     <Link
                       to={`/stories/${a.slug}`}
                       onClick={close}
-                      className="flex flex-col gap-1 rounded-sm px-3 py-2.5 transition-colors hover:bg-ink/[0.05] focus-visible:bg-ink/[0.05]"
+                      className="flex flex-col gap-1 rounded-sm px-3 py-2.5 transition-colors hover:bg-accent-soft focus-visible:bg-accent-soft"
                     >
                       <span className="font-serif text-[1.05rem] font-medium text-ink">{a.title}</span>
                       <span className="font-sans text-[0.8125rem] text-ink-muted">
@@ -113,7 +113,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               to see all results
             </span>
             {data && data.total > 5 && (
-              <button type="button" onClick={submit} className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent">
+              <button type="button" onClick={submit} className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent-text">
                 View all {data.total} <ArrowRight size={13} />
               </button>
             )}

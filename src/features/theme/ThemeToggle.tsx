@@ -26,7 +26,7 @@ const OPTIONS: Array<{ value: ThemePreference; label: string; icon: typeof Sun }
 export function ThemeSegmented({ className }: { className?: string }) {
   const { preference, setPreference } = useTheme();
   return (
-    <div role="radiogroup" aria-label="Theme" className={cn('inline-flex rounded-sm border border-rule-strong p-0.5', className)}>
+    <div role="radiogroup" aria-label="Theme" className={cn('inline-flex rounded-sm border border-control p-0.5', className)}>
       {OPTIONS.map(({ value, label, icon: Icon }) => {
         const active = preference === value;
         return (
@@ -38,7 +38,7 @@ export function ThemeSegmented({ className }: { className?: string }) {
             onClick={() => setPreference(value)}
             className={cn(
               'inline-flex items-center gap-1.5 rounded-[1px] px-3 py-1.5 font-sans text-[0.8125rem] font-medium transition-colors',
-              active ? 'bg-ink text-paper' : 'text-ink-muted hover:text-ink',
+              active ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:text-ink',
             )}
           >
             <Icon size={14} aria-hidden="true" />

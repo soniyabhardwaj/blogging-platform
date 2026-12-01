@@ -213,11 +213,11 @@ function CommentItem({
           <Avatar name={comment.author.name} src={comment.author.avatarUrl} size="sm" alt="" />
         </Link>
         <div className="min-w-0 flex-1 font-sans text-sm">
-          <Link to={`/writers/${comment.author.username}`} className="font-semibold text-ink hover:text-accent">
+          <Link to={`/writers/${comment.author.username}`} className="font-semibold text-ink hover:text-accent-text">
             {comment.author.name}
           </Link>
           {comment.authorId === articleAuthorId && (
-            <span className="ml-2 rounded-sm bg-ink/[0.07] px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-ink-muted uppercase">Author</span>
+            <span className="ml-2 rounded-sm bg-accent px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-accent-ink uppercase">Author</span>
           )}
           <p className="text-[0.8125rem] text-ink-muted">
             <time dateTime={comment.createdAt}>{timeAgo(comment.createdAt)}</time>
@@ -226,7 +226,7 @@ function CommentItem({
         </div>
         {isOwn && mode === 'view' && (
           <Menu>
-            <MenuTrigger aria-label="Response options" className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-ink-muted hover:bg-ink/[0.06] hover:text-ink">
+            <MenuTrigger aria-label="Response options" className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-ink-muted hover:bg-accent-soft hover:text-ink">
               <MoreHorizontal size={17} />
             </MenuTrigger>
             <MenuContent>

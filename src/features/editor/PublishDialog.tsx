@@ -90,7 +90,7 @@ export function PublishDialog({ open, onOpenChange, mode, draft, wordCount, onCh
     >
       <div className="space-y-6">
         {attempted && blocking.length > 0 && (
-          <div role="alert" className="flex gap-3 rounded-sm border border-danger/30 bg-danger-soft p-4 font-sans text-sm text-danger">
+          <div role="alert" className="flex gap-3 border-l-4 border-danger bg-danger-soft p-4 font-sans text-sm text-danger">
             <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
             <ul className="space-y-1">
               {blocking.map((k) => (
@@ -138,8 +138,8 @@ export function PublishDialog({ open, onOpenChange, mode, draft, wordCount, onCh
           </Field>
         )}
 
-        <fieldset className="space-y-5 border-t border-rule pt-6">
-          <legend className="eyebrow pt-6 text-ink-muted">Search & sharing</legend>
+        <fieldset className="space-y-5 border-t-2 border-ink pt-2">
+          <legend className="eyebrow bg-accent px-3 py-1.5 text-accent-ink">Search & sharing</legend>
           <Field label="SEO title" error={visibleErrors.seoTitle} aside={<CharacterCount value={draft.seoTitle.length} max={70} />}>
             {(p) => <Input {...p} value={draft.seoTitle} onChange={(e) => onChange({ seoTitle: e.target.value })} placeholder={draft.title || 'Defaults to your story title'} />}
           </Field>

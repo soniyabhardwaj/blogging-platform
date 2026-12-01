@@ -53,7 +53,7 @@ export function LeadStory({ article }: { article: ArticleSummary }) {
 export function NumberedStory({ article, index }: { article: ArticleSummary; index: number }) {
   return (
     <article className="group flex gap-5 border-t border-rule py-5">
-      <span className="w-10 shrink-0 font-serif text-[2.6rem] leading-none font-light text-ink-faint numerals transition-colors group-hover:text-accent" aria-hidden="true">
+      <span className="w-10 shrink-0 font-serif text-[2.6rem] leading-none font-light text-ink-faint numerals transition-colors group-hover:text-accent-text" aria-hidden="true">
         {String(index + 1).padStart(2, '0')}
       </span>
       <div className="min-w-0">
@@ -86,7 +86,7 @@ export function StoryRow({ article, showTopic = true }: { article: ArticleSummar
           {article.subtitle || article.excerpt}
         </p>
         <div className="mt-4 flex items-center gap-4 font-sans text-[0.8125rem] text-ink-muted">
-          {showTopic && <TopicLabel topic={article.topic} className="text-ink-muted hover:text-accent" />}
+          {showTopic && <TopicLabel topic={article.topic} className="text-ink-muted hover:text-accent-text" />}
           <span className="inline-flex items-center gap-1" aria-label={`${article.likesCount} likes`}>
             <Heart size={14} strokeWidth={1.75} aria-hidden="true" /> {formatCount(article.likesCount)}
           </span>
@@ -129,7 +129,7 @@ export function StoryRowSkeleton() {
 export function StoryBrief({ article, className }: { article: ArticleSummary; className?: string }) {
   return (
     <article className={cn('border-t border-rule pt-4', className)}>
-      <TopicLabel topic={article.topic} className="text-ink-muted hover:text-accent" />
+      <TopicLabel topic={article.topic} className="text-ink-muted hover:text-accent-text" />
       <h3 className="mt-2 font-serif text-headline-s font-semibold text-ink">
         <Link to={storyHref(article)} className="story-link">
           {article.title}

@@ -49,7 +49,7 @@ export default function NotificationsPage() {
               onClick={() => setFilter(f.id)}
               className={cn(
                 'font-sans text-sm font-medium transition-colors',
-                filter === f.id ? 'text-ink underline decoration-accent decoration-2 underline-offset-[6px]' : 'text-ink-muted hover:text-ink',
+                filter === f.id ? 'text-ink underline decoration-accent-text decoration-2 underline-offset-[6px]' : 'text-ink-muted hover:text-ink',
               )}
             >
               {f.label}

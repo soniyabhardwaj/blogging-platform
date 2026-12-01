@@ -40,14 +40,14 @@ export default function ForgotPasswordPage() {
             : 'Enter the email you signed up with and we’ll send you a link to choose a new password.'
         }
         footer={
-          <Link to="/login" className="font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+          <Link to="/login" className="font-medium text-ink underline decoration-accent-text underline-offset-4 hover:text-accent-text">
             Back to sign in
           </Link>
         }
       >
         {sent ? (
           <div role="status" className="space-y-5">
-            <div className="flex gap-4 rounded-sm border border-rule bg-paper-raised p-5">
+            <div className="flex gap-4 border-l-[6px] border-accent bg-accent-soft p-5">
               <MailCheck size={22} className="mt-0.5 shrink-0 text-success" aria-hidden="true" />
               <p className="font-sans text-[0.9375rem] leading-relaxed text-ink">
                 If an account exists for <strong>{sent.email}</strong>, a reset link is on its way. It expires in 30 minutes.
@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
             {formError && (
-              <p role="alert" className="rounded-sm border border-danger/30 bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
+              <p role="alert" className="border-l-4 border-danger bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
                 {formError}
               </p>
             )}

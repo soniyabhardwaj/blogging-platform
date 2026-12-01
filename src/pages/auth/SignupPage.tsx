@@ -57,7 +57,7 @@ export default function SignupPage() {
         footer={
           <>
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+            <Link to="/login" className="font-medium text-ink underline decoration-accent-text underline-offset-4 hover:text-accent-text">
               Sign in
             </Link>
           </>
@@ -65,7 +65,7 @@ export default function SignupPage() {
       >
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
           {formError && (
-            <p role="alert" className="rounded-sm border border-danger/30 bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
+            <p role="alert" className="border-l-4 border-danger bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
               {formError}
             </p>
           )}
@@ -84,7 +84,7 @@ export default function SignupPage() {
               const ok = rule.test(password);
               return (
                 <li key={rule.id} className={cn('flex items-center gap-1.5 transition-colors', ok ? 'text-success' : 'text-ink-muted')}>
-                  <span className={cn('flex h-4 w-4 items-center justify-center rounded-full border', ok ? 'border-success bg-success text-paper' : 'border-rule-strong')}>
+                  <span className={cn('flex h-4 w-4 items-center justify-center rounded-full border', ok ? 'border-success bg-success text-paper' : 'border-control')}>
                     {ok && <Check size={10} strokeWidth={3} aria-hidden="true" />}
                   </span>
                   {rule.label}

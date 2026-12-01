@@ -56,7 +56,7 @@ export default function ResetPasswordPage() {
       <AuthLayout eyebrow="Password reset" title="Choose a new password." subtitle="Use at least 8 characters, with a letter and a number.">
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
           {formError && (
-            <div role="alert" className="rounded-sm border border-danger/30 bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
+            <div role="alert" className="border-l-4 border-danger bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
               {formError}{' '}
               <Link to="/forgot-password" className="font-medium underline underline-offset-4">
                 Request a new link

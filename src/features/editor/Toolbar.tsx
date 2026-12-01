@@ -105,7 +105,7 @@ function ToolButton({
         className={cn(
           'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm transition-colors [&>svg]:h-[17px] [&>svg]:w-[17px]',
           'disabled:pointer-events-none disabled:opacity-30',
-          active ? 'bg-ink text-paper' : 'text-ink-muted hover:bg-ink/[0.06] hover:text-ink',
+          active ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:bg-accent-soft hover:text-ink',
         )}
       >
         {icon}

@@ -34,12 +34,12 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 md:hidden" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-press/60 md:hidden" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col overflow-y-auto border-l border-rule bg-paper shadow-pop data-[state=open]:animate-[fade-up_0.25s_ease-out] md:hidden">
           <div className="flex h-16 items-center justify-between border-b border-rule px-5">
             <Dialog.Title className="eyebrow text-ink-muted">Menu</Dialog.Title>
             <Dialog.Description className="sr-only">Site navigation and account links</Dialog.Description>
-            <Dialog.Close aria-label="Close menu" className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink hover:bg-ink/[0.06]">
+            <Dialog.Close aria-label="Close menu" className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink hover:bg-accent-soft">
               <X size={20} />
             </Dialog.Close>
           </div>
@@ -53,7 +53,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
                     end={l.to === '/'}
                     onClick={close}
                     className={({ isActive }) =>
-                      cn('block py-1.5 font-serif text-[1.75rem] leading-tight font-medium', isActive ? 'text-accent' : 'text-ink')
+                      cn('block py-1.5 font-serif text-[1.75rem] leading-tight font-medium', isActive ? 'text-accent-text' : 'text-ink')
                     }
                   >
                     {l.label}
@@ -99,7 +99,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
                   <SheetLink to="/saved" icon={<Bookmark size={17} />} onClick={close}>Saved</SheetLink>
                   <SheetLink to="/settings" icon={<Settings size={17} />} onClick={close}>Settings</SheetLink>
                   <li>
-                    <button type="button" onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-sm py-2.5 font-sans text-[0.9375rem] text-ink hover:text-accent">
+                    <button type="button" onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-sm py-2.5 font-sans text-[0.9375rem] text-ink hover:text-accent-text">
                       <LogOut size={17} className="text-ink-muted" /> Sign out
                     </button>
                   </li>
@@ -130,7 +130,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
 function SheetLink({ to, icon, children, onClick }: { to: string; icon: ReactNode; children: ReactNode; onClick: () => void }) {
   return (
     <li>
-      <Link to={to} onClick={onClick} className="flex items-center gap-3 rounded-sm py-2.5 font-sans text-[0.9375rem] text-ink hover:text-accent">
+      <Link to={to} onClick={onClick} className="flex items-center gap-3 rounded-sm py-2.5 font-sans text-[0.9375rem] text-ink hover:text-accent-text">
         <span className="text-ink-muted">{icon}</span>
         {children}
       </Link>

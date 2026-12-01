@@ -48,7 +48,7 @@ export default function TopicPage() {
                 role="radio"
                 aria-checked={sort === s}
                 onClick={() => setSort(s)}
-                className={cn('font-medium capitalize transition-colors', sort === s ? 'text-ink underline decoration-accent decoration-2 underline-offset-[6px]' : 'text-ink-muted hover:text-ink')}
+                className={cn('font-medium capitalize transition-colors', sort === s ? 'text-ink underline decoration-accent-text decoration-2 underline-offset-[6px]' : 'text-ink-muted hover:text-ink')}
               >
                 {s}
               </button>

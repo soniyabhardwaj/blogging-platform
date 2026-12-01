@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 
 /**
  * Wordmark: "INK & SOUL" in spaced serif capitals, with the ampersand set in
- * italic vermilion: the one flourish that joins craft (ink) and voice (soul).
+ * italic on a peach block: the one flourish that joins craft (ink) and voice (soul).
  */
 export function Logo({ className, size = 'md' }: { className?: string; size?: 'md' | 'xl' }) {
   return (
@@ -20,8 +20,8 @@ export function Logo({ className, size = 'md' }: { className?: string; size?: 'm
       <span
         aria-hidden="true"
         className={cn(
-          'font-normal tracking-normal text-accent italic',
-          size === 'md' ? 'mx-[0.3em] text-[1.3em] leading-none' : 'mx-[0.15em]',
+          'bg-accent font-normal tracking-normal text-accent-ink italic',
+          size === 'md' ? 'mx-[0.35em] px-[0.28em] text-[1.1em] leading-[1.15]' : 'mx-[0.15em] px-[0.12em]',
         )}
       >
         &amp;

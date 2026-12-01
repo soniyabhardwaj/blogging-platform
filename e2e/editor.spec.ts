@@ -47,7 +47,7 @@ test('write, autosave, publish, edit and delete a story', async ({ page, console
 
   // Edit the published story
   await page.goto('/stories/a-short-note-on-fast-interfaces');
-  await page.getByRole('link', { name: 'Edit' }).first().click();
+  await page.getByRole('link', { name: 'Edit', exact: true }).first().click();
   await page.getByLabel('Subtitle').fill('Speed is a form of respect for the reader.');
   await expect(page.getByText('Unpublished changes')).toBeVisible();
   await page.getByRole('button', { name: 'Update' }).click();

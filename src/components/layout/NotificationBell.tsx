@@ -12,11 +12,11 @@ export function NotificationBell() {
       <Link
         to="/notifications"
         aria-label={label}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink transition-colors hover:bg-ink/[0.06]"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink transition-colors hover:bg-accent-soft"
       >
         <Bell size={18} strokeWidth={1.75} aria-hidden="true" />
         {unread > 0 && (
-          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-sans text-[0.625rem] font-semibold text-accent-ink numerals">
+          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-ink bg-accent px-1 font-sans text-[0.625rem] font-semibold text-accent-ink numerals">
             {unread > 9 ? '9+' : unread}
           </span>
         )}

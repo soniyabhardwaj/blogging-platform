@@ -49,7 +49,7 @@ export default function LoginPage() {
         footer={
           <>
             New to INK & SOUL?{' '}
-            <Link to={`/signup${params.get('next') ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+            <Link to={`/signup${params.get('next') ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-medium text-ink underline decoration-accent-text underline-offset-4 hover:text-accent-text">
               Create an account
             </Link>
           </>
@@ -57,7 +57,7 @@ export default function LoginPage() {
       >
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
           {formError && (
-            <p role="alert" className="rounded-sm border border-danger/30 bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
+            <p role="alert" className="border-l-4 border-danger bg-danger-soft px-4 py-3 font-sans text-sm text-danger">
               {formError}
             </p>
           )}

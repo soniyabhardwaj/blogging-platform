@@ -79,7 +79,7 @@ export default function SavedPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Title, writer or tag"
-                  className="h-10 w-full rounded-sm border border-rule-strong bg-paper-raised pr-8 pl-9 font-sans text-sm text-ink outline-none placeholder:text-ink-faint focus-visible:border-ink [&::-webkit-search-cancel-button]:hidden"
+                  className="h-10 w-full rounded-sm border border-control bg-paper-raised pr-8 pl-9 font-sans text-sm text-ink outline-none placeholder:text-ink-faint focus-visible:border-ink [&::-webkit-search-cancel-button]:hidden"
                 />
                 {search && (
                   <button type="button" aria-label="Clear search" onClick={() => setSearch('')} className="absolute top-1/2 right-2 -translate-y-1/2 text-ink-muted hover:text-ink">
@@ -114,7 +114,7 @@ export default function SavedPage() {
                 id="saved-sort"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as typeof sort)}
-                className="mt-3 h-10 w-full rounded-sm border border-rule-strong bg-paper-raised px-3 font-sans text-sm text-ink outline-none focus-visible:border-ink"
+                className="mt-3 h-10 w-full rounded-sm border border-control bg-paper-raised px-3 font-sans text-sm text-ink outline-none focus-visible:border-ink"
               >
                 <option value="recent">Recently saved</option>
                 <option value="oldest">Oldest first</option>
@@ -189,7 +189,7 @@ function FilterButton({ active, onClick, children }: { active: boolean; onClick:
       onClick={onClick}
       className={cn(
         'flex w-full items-center justify-between rounded-sm px-2.5 py-1.5 text-left font-sans text-sm transition-colors',
-        active ? 'bg-ink/[0.07] font-medium text-ink' : 'text-ink-muted hover:text-ink',
+        active ? 'bg-accent font-medium text-accent-ink' : 'text-ink-muted hover:text-ink',
       )}
     >
       {children}

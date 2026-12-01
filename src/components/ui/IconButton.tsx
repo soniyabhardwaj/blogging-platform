@@ -29,7 +29,7 @@ export function IconButton({
         'inline-flex shrink-0 items-center justify-center rounded-sm text-ink transition-colors duration-150',
         'active:translate-y-px disabled:pointer-events-none disabled:opacity-40',
         size === 'sm' ? 'h-8 w-8' : 'h-10 w-10',
-        variant === 'ghost' ? 'hover:bg-ink/[0.06]' : 'border border-rule-strong hover:border-ink',
+        variant === 'ghost' ? 'hover:bg-accent hover:text-accent-ink' : 'border border-control hover:border-ink',
         className,
       )}
       {...props}

@@ -14,16 +14,16 @@ interface SectionMastheadProps {
 }
 
 /**
- * Editorial section header: "No. 02 · Trending this week" above a 2px ink rule.
+ * Editorial section header: "No. 02 · Trending this week" hanging from a 2px ink rule on a peach tab.
  * The label is the section's real <h2>; the number is decorative.
  */
 export function SectionMasthead({ number, label, title, link, id, className }: SectionMastheadProps) {
   return (
-    <header className={cn('mb-8 border-t-2 border-ink pt-3', className)}>
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 id={id} className="eyebrow text-ink">
+    <header className={cn('mb-8 border-t-2 border-ink pt-0', className)}>
+      <div className="flex items-start justify-between gap-4">
+        <h2 id={id} className="eyebrow -mt-px inline-block bg-accent px-3 py-1.5 text-accent-ink">
           {number && (
-            <span className="text-ink-muted" aria-hidden="true">
+            <span aria-hidden="true">
               No. {number}
               <span className="mx-2">·</span>
             </span>
@@ -33,7 +33,7 @@ export function SectionMasthead({ number, label, title, link, id, className }: S
         {link && (
           <Link
             to={link.to}
-            className="group inline-flex items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-ink-muted transition-colors hover:text-ink"
+            className="group mt-1.5 inline-flex items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-ink-muted transition-colors hover:text-accent-text"
           >
             {link.label}
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

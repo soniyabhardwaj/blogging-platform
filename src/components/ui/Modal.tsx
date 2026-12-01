@@ -22,11 +22,11 @@ export function Modal({ open, onOpenChange, title, description, children, footer
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-press/60 data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
         <Dialog.Content
           className={cn(
             'fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto',
-            'rounded-md border border-rule bg-paper-raised p-6 shadow-pop md:p-7',
+            'border border-ink bg-paper-raised p-6 shadow-[6px_6px_0_var(--accent)] md:p-8',
             'data-[state=open]:animate-fade-up',
             size === 'sm' && 'max-w-md',
             size === 'md' && 'max-w-lg',
@@ -37,7 +37,7 @@ export function Modal({ open, onOpenChange, title, description, children, footer
             <Dialog.Title className="font-serif text-headline-m font-medium text-ink">{title}</Dialog.Title>
             <Dialog.Close
               aria-label="Close dialog"
-              className="-mt-1 -mr-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:bg-ink/[0.06] hover:text-ink"
+              className="-mt-1 -mr-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
             >
               <X size={18} />
             </Dialog.Close>

@@ -133,7 +133,7 @@ export default function ExplorePage() {
             <span id="explore-sort-label" className="font-sans text-[0.8125rem] text-ink-muted">
               Sort by
             </span>
-            <div className="inline-flex rounded-sm border border-rule-strong p-0.5" role="radiogroup" aria-labelledby="explore-sort-label">
+            <div className="inline-flex rounded-sm border border-control p-0.5" role="radiogroup" aria-labelledby="explore-sort-label">
               {SORTS.map((s) => (
                 <button
                   key={s.value}
@@ -143,7 +143,7 @@ export default function ExplorePage() {
                   onClick={() => update('sort', s.value === 'latest' ? null : s.value)}
                   className={cn(
                     'rounded-[1px] px-3 py-1.5 font-sans text-[0.8125rem] font-medium whitespace-nowrap transition-colors',
-                    sort === s.value ? 'bg-ink text-paper' : 'text-ink-muted hover:text-ink',
+                    sort === s.value ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:text-ink',
                   )}
                 >
                   {s.label}
@@ -171,7 +171,7 @@ export default function ExplorePage() {
                 </p>
                 {fetching && <Spinner size={14} />}
                 {hasFilters && (
-                  <button type="button" onClick={clearAll} className="font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+                  <button type="button" onClick={clearAll} className="font-medium text-ink underline decoration-accent-text underline-offset-4 hover:text-accent-text">
                     Clear filters
                   </button>
                 )}
@@ -203,7 +203,7 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className={cn(
         'shrink-0 rounded-full border px-3.5 py-1.5 font-sans text-[0.8125rem] font-medium transition-colors',
-        active ? 'border-ink bg-ink text-paper' : 'border-rule-strong text-ink-muted hover:border-ink hover:text-ink',
+        active ? 'border-ink bg-accent text-accent-ink' : 'border-control text-ink-muted hover:border-ink hover:text-ink',
       )}
     >
       {children}

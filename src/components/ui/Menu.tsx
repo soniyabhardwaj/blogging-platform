@@ -37,7 +37,7 @@ export function MenuItem({ className, icon, tone = 'default', children, ...props
     <DropdownMenu.Item
       className={cn(
         'flex cursor-pointer items-center gap-2.5 rounded-sm px-2.5 py-2 font-sans text-sm outline-none select-none',
-        'data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[highlighted]:bg-ink/[0.06]',
+        'data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[highlighted]:bg-accent-soft',
         tone === 'danger' ? 'text-danger' : 'text-ink',
         className,
       )}

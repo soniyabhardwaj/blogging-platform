@@ -110,7 +110,7 @@ Components never call `fetch` directly. They use hooks (TanStack Query), which c
 
 ## Design system
 
-- **Palette:** warm ivory `#F3EBDD`, deep ink `#24211D`, terracotta `#B84E35`, muted sand `#D6B78A` and sage `#65766A`. Terracotta and sage get slightly deeper variants for small text, to meet WCAG AA contrast on ivory.
+- **Palette:** peach `#FFC2A2` (primary) on warm porcelain `#FFF9F5`, set in espresso ink `#201814`. Peach carries espresso text on fills; burnt-peach `#9E3412` is used for links and small accent text to meet WCAG AA contrast on porcelain.
 - **Type:** Newsreader (an editorial serif with optical sizing) for headlines, standfirsts and pull quotes; Instrument Sans for interface and body text.
 - **Tokens:** CSS variables switch per theme; everything else uses Tailwind utilities built from them (`bg-paper`, `text-ink-muted`, `text-accent-text`…).
 - **Layout:** hairline rules instead of shadowed cards, numbered section mastheads, five story layouts chosen by context, and asymmetric grids.

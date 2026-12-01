@@ -17,22 +17,21 @@ export function TopicLabel({ topic, className, asLink = true }: { topic: TopicSl
   );
 }
 
+/** A tag: monospace "#name" text, no pill. Active tags sit on a peach block. */
 export function TagChip({ tag, count, active, className }: { tag: string; count?: number; active?: boolean; className?: string }) {
   return (
     <Link
       to={`/tags/${tag}`}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-[0.8125rem] transition-colors',
-        active
-          ? 'border-ink bg-ink text-paper'
-          : 'border-rule-strong text-ink-muted hover:border-ink hover:text-ink',
+        'inline-flex items-baseline gap-1 px-1 py-0.5 font-mono text-[0.78rem] transition-colors',
+        active ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:bg-accent hover:text-accent-ink',
         className,
       )}
     >
-      <span aria-hidden="true" className="text-ink-faint">#</span>
+      <span aria-hidden="true" className="opacity-60">#</span>
       {tag}
-      {count !== undefined && <span className="text-ink-faint numerals">{count}</span>}
+      {count !== undefined && <span className="opacity-60 numerals">{count}</span>}
     </Link>
   );
 }
@@ -42,13 +41,13 @@ export function StatusBadge({ status }: { status: ArticleStatus }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-sans text-xs font-medium',
-        status === 'published' ? 'bg-success/12 text-success' : 'bg-ink/[0.07] text-ink-muted',
+        'inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-[0.68rem] font-medium tracking-wide uppercase',
+        status === 'published' ? 'bg-success/12 text-success' : 'bg-accent text-accent-ink',
       )}
     >
       <span
         aria-hidden="true"
-        className={cn('h-1.5 w-1.5 rounded-full', status === 'published' ? 'bg-success' : 'border border-ink-muted')}
+        className={cn('h-1.5 w-1.5 rounded-full', status === 'published' ? 'bg-success' : 'border border-accent-ink')}
       />
       {status === 'published' ? 'Published' : 'Draft'}
     </span>

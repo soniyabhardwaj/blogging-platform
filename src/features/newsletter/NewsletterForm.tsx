@@ -69,7 +69,7 @@ export function NewsletterForm({ tone = 'inverse' }: { tone?: 'inverse' | 'defau
             'h-12 w-full rounded-sm border px-4 font-sans text-[0.9375rem] outline-none transition-colors',
             inverse
               ? 'border-accent-ink/45 bg-transparent text-accent-ink placeholder:text-accent-ink/70 focus-visible:border-accent-ink'
-              : 'border-rule-strong bg-paper-raised text-ink placeholder:text-ink-faint focus-visible:border-ink',
+              : 'border-control bg-paper-raised text-ink placeholder:text-ink-faint focus-visible:border-ink',
             errors.email && (inverse ? 'border-accent-ink' : 'border-danger'),
           )}
         />

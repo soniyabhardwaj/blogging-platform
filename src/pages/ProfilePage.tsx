@@ -193,7 +193,7 @@ function ProfileView({ profile }: { profile: Profile }) {
                 {drafts.data.map((d) => (
                   <li key={d.id} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
-                      <Link to={`/write/${d.id}`} className="font-serif text-headline-s font-semibold text-ink hover:text-accent">
+                      <Link to={`/write/${d.id}`} className="font-serif text-headline-s font-semibold text-ink hover:text-accent-text">
                         {d.title || 'Untitled draft'}
                       </Link>
                       <p className="mt-1 flex items-center gap-3 font-sans text-[0.8125rem] text-ink-muted">
@@ -293,7 +293,7 @@ function FollowPanel({ kind, profile }: { kind: 'followers' | 'following'; profi
             <Avatar name={p.name} src={p.avatarUrl} size="md" alt="" />
           </Link>
           <div className="min-w-0 flex-1">
-            <Link to={`/writers/${p.username}`} className="font-sans text-sm font-semibold text-ink hover:text-accent">
+            <Link to={`/writers/${p.username}`} className="font-sans text-sm font-semibold text-ink hover:text-accent-text">
               {p.name}
             </Link>
             <p className="truncate font-sans text-[0.8125rem] text-ink-muted">{p.headline || `@${p.username}`}</p>

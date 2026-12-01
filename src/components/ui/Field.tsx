@@ -3,9 +3,9 @@ import { useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 const controlBase =
-  'w-full rounded-sm border bg-paper-raised px-3 font-sans text-[0.9375rem] text-ink placeholder:text-ink-faint ' +
+  'w-full rounded-sm border border-control bg-paper-raised px-3 font-sans text-[0.9375rem] text-ink placeholder:text-ink-faint ' +
   'transition-[border-color,box-shadow] duration-150 outline-none ' +
-  'focus-visible:border-ink focus-visible:shadow-[0_0_0_1px_var(--ink)] focus-visible:outline-none ' +
+  'focus-visible:border-ink focus-visible:shadow-[0_0_0_3px_var(--accent)] focus-visible:outline-none ' +
   'disabled:cursor-not-allowed disabled:opacity-50 ' +
   'aria-[invalid=true]:border-danger aria-[invalid=true]:focus-visible:shadow-[0_0_0_1px_var(--danger)]';
 

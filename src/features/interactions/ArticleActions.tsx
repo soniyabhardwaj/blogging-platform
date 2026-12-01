@@ -13,7 +13,7 @@ import { useRequireSignIn, useToggleBookmark, useToggleLike, useViewerState } fr
 const loadMotionFeatures = () => import('@/lib/motion-features').then((mod) => mod.default);
 
 const actionClass =
-  'inline-flex h-10 items-center gap-1.5 rounded-sm px-2.5 font-sans text-sm text-ink-muted transition-colors hover:bg-ink/[0.05] hover:text-ink disabled:opacity-50';
+  'inline-flex h-10 items-center gap-1.5 rounded-sm px-2.5 font-sans text-sm text-ink-muted transition-colors hover:bg-accent-soft hover:text-ink disabled:opacity-50';
 
 export function LikeButton({ article }: { article: ArticleWithAuthor }) {
   const { data: viewer } = useViewerState(article.id);
@@ -27,7 +27,7 @@ export function LikeButton({ article }: { article: ArticleWithAuthor }) {
         type="button"
         aria-pressed={liked}
         aria-label={`${liked ? 'Unlike' : 'Like'} story, ${article.likesCount} likes`}
-        className={cn(actionClass, liked && 'text-accent hover:text-accent')}
+        className={cn(actionClass, liked && 'text-accent-text hover:text-accent-text')}
         onClick={() => {
           if (!requireSignIn('Sign in to like stories.')) return;
           like.mutate(!liked);

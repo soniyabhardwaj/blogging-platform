@@ -47,8 +47,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 border-b bg-paper/92 backdrop-blur-md transition-colors duration-200 supports-[backdrop-filter]:bg-paper/80',
-        scrolled ? 'border-rule' : 'border-transparent',
+        'sticky top-0 z-30 border-b bg-paper transition-colors duration-200',
+        scrolled ? 'border-ink' : 'border-rule',
       )}
     >
       <div className="container-page flex h-16 items-center gap-4">
@@ -64,8 +64,8 @@ export function SiteHeader() {
                   to={link.to}
                   className={({ isActive }) =>
                     cn(
-                      'relative rounded-sm px-3 py-2 font-sans text-sm font-medium transition-colors',
-                      isActive ? 'text-ink after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:bg-accent' : 'text-ink-muted hover:text-ink',
+                      'relative px-3 py-1.5 font-sans text-sm font-medium transition-colors',
+                      isActive ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:bg-accent-soft hover:text-ink',
                     )
                   }
                 >
@@ -80,7 +80,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={openSearch}
-            className="hidden h-9 items-center gap-2 rounded-sm border border-rule-strong pr-1.5 pl-3 font-sans text-sm text-ink-muted transition-colors hover:border-ink hover:text-ink lg:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-sm border border-control pr-1.5 pl-3 font-sans text-sm text-ink-muted transition-colors hover:border-ink hover:text-ink lg:inline-flex"
           >
             <Search size={15} aria-hidden="true" />
             <span className="pr-6">Search stories</span>

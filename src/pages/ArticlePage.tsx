@@ -124,7 +124,7 @@ function ArticleView({ article }: { article: ArticleWithAuthor }) {
               </Link>
               <div className="min-w-0 flex-1 font-sans">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Link to={`/writers/${article.author.username}`} className="text-[0.9375rem] font-semibold text-ink hover:text-accent">
+                  <Link to={`/writers/${article.author.username}`} className="text-[0.9375rem] font-semibold text-ink hover:text-accent-text">
                     {article.author.name}
                   </Link>
                   <FollowButton profile={article.author} size="sm" className="h-7 min-w-0 px-2.5 text-xs" />
@@ -181,7 +181,7 @@ function ArticleView({ article }: { article: ArticleWithAuthor }) {
 
       {!isDraft && related.data && related.data.length > 0 && (
         <section aria-labelledby="related-heading" className="container-page mt-24">
-          <h2 id="related-heading" className="eyebrow mb-8 border-t-2 border-ink pt-3 text-ink">
+          <h2 id="related-heading" className="eyebrow mb-8 inline-block bg-accent px-3 py-1.5 text-accent-ink">
             More to read
           </h2>
           <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,11 +198,11 @@ function ArticleView({ article }: { article: ArticleWithAuthor }) {
 function AuthorCard({ article }: { article: ArticleWithAuthor }) {
   const { author } = article;
   return (
-    <aside aria-label="About the writer" className="flex flex-col gap-5 rounded-sm border border-rule bg-paper-raised p-6 sm:flex-row sm:items-start md:p-8">
+    <aside aria-label="About the writer" className="flex flex-col gap-5 border-l-[6px] border-accent bg-accent-soft p-6 sm:flex-row sm:items-start md:p-8">
       <Avatar name={author.name} src={author.avatarUrl} size="lg" alt="" />
       <div className="min-w-0 flex-1">
         <p className="eyebrow text-ink-muted">Written by</p>
-        <Link to={`/writers/${author.username}`} className="mt-1.5 block font-serif text-2xl font-medium text-ink hover:text-accent">
+        <Link to={`/writers/${author.username}`} className="mt-1.5 block font-serif text-2xl font-medium text-ink hover:text-accent-text">
           {author.name}
         </Link>
         {author.headline && <p className="mt-1 font-sans text-sm text-ink-muted">{author.headline}</p>}

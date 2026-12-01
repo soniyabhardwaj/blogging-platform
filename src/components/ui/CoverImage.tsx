@@ -63,10 +63,10 @@ export function CoverImage({
         <div
           role={alt ? 'img' : undefined}
           aria-label={alt || undefined}
-          className="absolute inset-0 flex flex-col justify-end bg-[linear-gradient(135deg,var(--paper-sunken),var(--rule))] p-5"
+          className="absolute inset-0 flex flex-col justify-end bg-accent p-5"
         >
-          <span className="eyebrow text-ink-muted">{fallbackLabel ?? 'INK & SOUL'}</span>
-          <span className="mt-2 block h-px w-10 bg-accent" />
+          <span className="eyebrow text-accent-ink">{fallbackLabel ?? 'INK & SOUL'}</span>
+          <span className="mt-2 block h-0.5 w-10 bg-accent-ink" />
         </div>
       )}
     </div>

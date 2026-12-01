@@ -45,7 +45,7 @@ export default function TopicsPage() {
                     <Link to={`/topics/${t.slug}`} className="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline md:gap-8">
                       <span className="font-sans text-xs text-ink-faint numerals md:col-span-1">{String(i + 1).padStart(2, '0')}</span>
                       <span className="md:col-span-4">
-                        <span className="block font-serif text-headline-l font-medium text-ink transition-colors group-hover:text-accent">{t.name}</span>
+                        <span className="block font-serif text-headline-l font-medium text-ink transition-colors group-hover:text-accent-text">{t.name}</span>
                         <span className="mt-1 block font-sans text-sm text-ink-muted">
                           {info ? `${info.total} ${info.total === 1 ? 'story' : 'stories'}` : <Skeleton className="inline-block h-3 w-16" />}
                         </span>
@@ -80,7 +80,7 @@ export default function TopicsPage() {
                 : tags.data?.map(({ tag, count }) => <TagChip key={tag} tag={tag} count={count} />)}
             </div>
           )}
-          <Link to="/explore" className="mt-10 inline-flex items-center gap-1.5 font-sans text-sm font-medium text-ink hover:text-accent">
+          <Link to="/explore" className="mt-10 inline-flex items-center gap-1.5 font-sans text-sm font-medium text-ink hover:text-accent-text">
             Or search everything on Explore <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </section>

@@ -46,7 +46,7 @@ export default function SettingsPage() {
                 ['#account', 'Account'],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="block rounded-sm px-3 py-2 text-ink-muted hover:bg-ink/[0.05] hover:text-ink">
+                  <a href={href} className="block rounded-sm px-3 py-2 text-ink-muted hover:bg-accent-soft hover:text-ink">
                     {label}
                   </a>
                 </li>
@@ -278,7 +278,7 @@ function AccountSection() {
         <div className="flex items-center justify-between gap-4 py-4">
           <dt className="text-ink-muted">Password</dt>
           <dd>
-            <Link to="/forgot-password" className="font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+            <Link to="/forgot-password" className="font-medium text-ink underline decoration-accent-text underline-offset-4 hover:text-accent-text">
               Reset password
             </Link>
           </dd>

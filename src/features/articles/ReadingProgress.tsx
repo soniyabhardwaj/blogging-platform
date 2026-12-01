@@ -40,7 +40,7 @@ export function ReadingProgress({ target }: { target: RefObject<HTMLElement | nu
       ref={barRef}
       aria-hidden="true"
       style={{ transform: 'scaleX(0)' }}
-      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-accent transition-transform duration-150 ease-out"
+      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-accent-text transition-transform duration-150 ease-out"
     />
   );
 }

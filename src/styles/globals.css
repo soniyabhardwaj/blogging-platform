@@ -12,69 +12,66 @@
 /* Design tokens: raw values per theme                                 */
 /* ------------------------------------------------------------------ */
 /*
- * Palette: warm ivory #F3EBDD · deep ink #24211D · terracotta #B84E35 ·
- * muted sand #D6B78A · sage #65766A.
- * Terracotta and sage are used at full strength for fills, large type and
- * decoration; slightly deeper "-text" variants keep small text at WCAG AA
- * contrast (≥ 4.5:1) on ivory.
+ * Palette: peach #FFC2A2 (primary) on warm porcelain #FFF9F5, set in
+ * espresso ink #201814.
+ *
+ * Peach is a LIGHT colour: it is used for fills, blocks, highlights and
+ * active indicators, and always carries espresso text (11.2:1). It is never
+ * used as text on paper (1.5:1). For links and small accent text we use the
+ * burnt-peach `--accent-text` (#9E3412, 6.8:1 on paper, 4.6:1 on peach).
+ * Control borders use `--control` (≥ 3:1) so inputs are findable.
  */
 :root {
-  --paper: #f3ebdd;
-  --paper-raised: #faf5ec;
-  --paper-sunken: #eae0ce;
-  --ink: #24211d;
-  --ink-muted: #5f574c;
-  --ink-faint: #8c8172;
-  --rule: #ddd0ba;
-  --rule-strong: #c7b699;
-  --accent: #b84e35;
-  --accent-text: #9c4029;
-  --accent-hover: #9c4029;
-  --accent-ink: #ffffff;
-  --accent-soft: #f0ddd0;
-  --sand: #d6b78a;
-  --sand-soft: #e9dcc3;
-  --sage: #65766a;
-  --sage-soft: #dfe3d8;
-  --marker: #e6d2ae;
-  --success: #4f6153;
-  --danger: #962f2f;
-  --danger-soft: #f3dcd6;
-  /* "Press": the deep-ink surface used by the footer in both themes. */
-  --press: #24211d;
-  --press-ink: #f3ebdd;
-  --press-muted: #b3a894;
-  --press-rule: #3b362f;
-  --shadow-pop: 0 1px 2px rgb(36 33 29 / 0.06), 0 10px 28px -8px rgb(36 33 29 / 0.2);
+  --paper: #fff9f5;
+  --paper-raised: #ffffff;
+  --paper-sunken: #fff0e8;
+  --ink: #201814;
+  --ink-muted: #5a463c;
+  --ink-faint: #85705f;
+  --rule: #f1ddd0;
+  --rule-strong: #dcc2b1;
+  --control: #9c8070;
+  --accent: #ffc2a2;
+  --accent-text: #9e3412;
+  --accent-hover: #ffb08a;
+  --accent-ink: #201814;
+  --accent-soft: #ffe6d8;
+  --marker: #ffd3ba;
+  --success: #2f6b4a;
+  --danger: #a82424;
+  --danger-soft: #fbdcd6;
+  /* "Press": the deep-espresso surface used by the footer in both themes. */
+  --press: #201814;
+  --press-ink: #fff3ea;
+  --press-muted: #bfa99b;
+  --press-rule: #3a2d26;
+  --shadow-pop: 0 1px 2px rgb(32 24 20 / 0.06), 0 10px 28px -8px rgb(32 24 20 / 0.2);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --paper: #1a1815;
-  --paper-raised: #23201b;
-  --paper-sunken: #13110e;
-  --ink: #f0e7d8;
-  --ink-muted: #ada290;
-  --ink-faint: #776e60;
-  --rule: #34302a;
-  --rule-strong: #47413a;
-  --accent: #d9714f;
-  --accent-text: #e38463;
-  --accent-hover: #e58a6b;
-  --accent-ink: #1a1815;
-  --accent-soft: #3a2219;
-  --sand: #c9a877;
-  --sand-soft: #2f281d;
-  --sage: #8fa394;
-  --sage-soft: #222a24;
-  --marker: #4a3e2a;
-  --success: #9db3a1;
-  --danger: #e07a70;
+  --paper: #171210;
+  --paper-raised: #211a17;
+  --paper-sunken: #100c0a;
+  --ink: #f6ede6;
+  --ink-muted: #b9a89d;
+  --ink-faint: #85746a;
+  --rule: #2e2420;
+  --rule-strong: #43352d;
+  --control: #7d6a5f;
+  --accent: #ffc2a2;
+  --accent-text: #ffc2a2;
+  --accent-hover: #ffd2ba;
+  --accent-ink: #171210;
+  --accent-soft: #3a2218;
+  --marker: #5a3324;
+  --success: #8fcfa8;
+  --danger: #ff9a8e;
   --danger-soft: #3a1d1a;
-  --press: #0f0e0c;
-  --press-ink: #f0e7d8;
-  --press-muted: #a39885;
-  --press-rule: #2a2620;
+  --press: #0d0a09;
+  --press-ink: #f6ede6;
+  --press-muted: #a8978c;
+  --press-rule: #2a201b;
   --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -94,10 +91,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-text);
-  --color-sand: var(--sand);
-  --color-sand-soft: var(--sand-soft);
-  --color-sage: var(--sage);
-  --color-sage-soft: var(--sage-soft);
+  --color-control: var(--control);
   --color-press: var(--press);
   --color-press-ink: var(--press-ink);
   --color-press-muted: var(--press-muted);
@@ -185,6 +179,7 @@
   body {
     @apply bg-paper font-sans text-ink;
     font-feature-settings: 'kern', 'liga';
+  letter-spacing: -0.003em;
     min-height: 100dvh;
   }
 
@@ -194,7 +189,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -258,9 +253,14 @@
 
 /* Headline links inside story cards. */
 @utility story-link {
-  transition: color 0.15s ease;
-  &:hover {
-    color: var(--accent);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 0.38em;
+  transition: background-size 0.2s var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 0.38em;
   }
 }
 

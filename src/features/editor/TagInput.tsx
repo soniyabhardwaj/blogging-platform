@@ -36,15 +36,15 @@ export function TagInput({ id, value, onChange, max = 5, suggestions = [], descr
 
   return (
     <div>
-      <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-sm border border-rule-strong bg-paper-raised px-2 py-1.5 focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--ink)]">
+      <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-sm border border-control bg-paper-raised px-2 py-1.5 focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--ink)]">
         {value.map((tag) => (
-          <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-ink/[0.07] py-0.5 pr-1 pl-2.5 font-sans text-[0.8125rem] text-ink">
+          <span key={tag} className="inline-flex items-center gap-1 rounded-sm bg-accent-soft py-0.5 pr-1 pl-2.5 font-sans text-[0.8125rem] text-ink">
             #{tag}
             <button
               type="button"
               aria-label={`Remove tag ${tag}`}
               onClick={() => onChange(value.filter((t) => t !== tag))}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-ink-muted hover:bg-ink/10 hover:text-ink"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-ink-muted hover:bg-accent hover:text-accent-ink"
             >
               <X size={12} />
             </button>
@@ -66,7 +66,7 @@ export function TagInput({ id, value, onChange, max = 5, suggestions = [], descr
         <div className="mt-2 flex flex-wrap items-center gap-1.5 font-sans text-xs text-ink-muted">
           <span>Popular:</span>
           {unused.map((s) => (
-            <button key={s} type="button" onClick={() => add(s)} className="rounded-full border border-rule px-2 py-0.5 hover:border-ink hover:text-ink">
+            <button key={s} type="button" onClick={() => add(s)} className="px-1 py-0.5 font-mono text-[0.75rem] transition-colors hover:bg-accent hover:text-accent-ink">
               +{s}
             </button>
           ))}

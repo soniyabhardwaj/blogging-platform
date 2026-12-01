@@ -42,13 +42,13 @@ export function SiteFooter() {
       <div className="container-page pt-16 md:pt-20">
         <div className="grid gap-14 border-b border-press-rule pb-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow text-sand">An independent publication</p>
+            <p className="eyebrow text-accent">An independent publication</p>
             <p className="mt-4 max-w-sm font-serif text-[1.6rem] leading-snug">
               Considered writing on technology, design, work and culture, made to be read slowly.
             </p>
             <Link
               to="/signup"
-              className="group mt-8 inline-flex items-center gap-2 border-b border-sand pb-1 font-sans text-sm font-medium text-press-ink transition-colors hover:text-sand"
+              className="group mt-8 inline-flex items-center gap-2 border-b border-accent pb-1 font-sans text-sm font-medium text-press-ink transition-colors hover:text-accent"
             >
               Write with us
               <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -62,7 +62,7 @@ export function SiteFooter() {
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.to} className="font-sans text-sm text-press-ink/85 transition-colors hover:text-sand">
+                      <Link to={l.to} className="font-sans text-sm text-press-ink/85 transition-colors hover:text-accent">
                         {l.label}
                       </Link>
                     </li>
@@ -75,7 +75,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2.5">
                 {TOPICS.map((t) => (
                   <li key={t.slug}>
-                    <Link to={`/topics/${t.slug}`} className="font-sans text-sm text-press-ink/85 transition-colors hover:text-sand">
+                    <Link to={`/topics/${t.slug}`} className="font-sans text-sm text-press-ink/85 transition-colors hover:text-accent">
                       {t.name}
                     </Link>
                   </li>
@@ -87,7 +87,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-2 py-6 font-sans text-xs text-press-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Set in <span className="font-serif text-[0.85rem] text-press-ink italic">Newsreader</span> &amp; Instrument Sans. Printed on warm ivory.
+            Set in <span className="font-serif text-[0.85rem] text-press-ink italic">Newsreader</span> &amp; Instrument Sans. Printed on warm porcelain.
           </p>
           <p>© {year} INK & SOUL · Founding writers and stories are fictional · Photography from Unsplash</p>
         </div>

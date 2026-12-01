@@ -1,21 +1,22 @@
 import { cn } from '@/lib/cn';
 
 /** Shared button styles, also used to style links that look like buttons. */
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'accent' | 'danger' | 'link';
+export type ButtonVariant = 'primary' | 'solid' | 'secondary' | 'ghost' | 'accent' | 'danger' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
   'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm font-sans font-medium select-none ' +
   'transition-[background-color,color,border-color,transform,box-shadow] duration-150 ease-out-soft ' +
-  'active:translate-y-px disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40';
+  'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-paper hover:bg-ink/85',
-  secondary: 'border border-rule-strong text-ink hover:border-ink hover:bg-paper-raised',
-  ghost: 'text-ink hover:bg-ink/[0.06]',
-  accent: 'bg-accent text-accent-ink hover:bg-accent-hover',
+  primary: 'border border-ink bg-accent text-accent-ink hover:bg-accent-hover hover:shadow-[2px_2px_0_var(--ink)] hover:-translate-x-px hover:-translate-y-px active:translate-x-0 active:translate-y-0 active:shadow-none',
+  solid: 'bg-ink text-paper hover:bg-ink/85',
+  secondary: 'border border-ink text-ink hover:bg-accent-soft',
+  ghost: 'text-ink hover:bg-accent hover:text-accent-ink',
+  accent: 'border border-ink bg-accent text-accent-ink hover:bg-accent-hover',
   danger: 'bg-danger text-paper hover:bg-danger/85',
-  link: 'h-auto px-0 text-ink underline decoration-accent decoration-1 underline-offset-4 hover:text-accent',
+  link: 'h-auto px-0 text-ink underline decoration-accent-text decoration-1 underline-offset-4 hover:text-accent-text',
 };
 
 const sizes: Record<ButtonSize, string> = {

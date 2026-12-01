@@ -66,7 +66,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5">
             <h2 id="the-name" className="eyebrow text-ink-muted">The name</h2>
             <p className="mt-4 font-serif text-display leading-none font-medium text-ink" aria-hidden="true">
-              Ink <span className="font-normal text-accent italic">&amp;</span> Soul
+              Ink <span className="font-normal text-accent-text italic">&amp;</span> Soul
             </p>
           </div>
           <dl className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
@@ -74,7 +74,7 @@ export default function AboutPage() {
               <dt className="font-serif text-headline-m font-medium text-ink">Ink</dt>
               <dd className="mt-2 font-sans text-[0.9375rem] leading-relaxed text-ink-muted">
                 The craft. Drafting, cutting, choosing the right word, setting it on the page with care. It’s why the site looks like
-                paper and type: warm pages, rich ink, a single red accent.
+                paper and type: warm pages, rich ink, a single peach accent.
               </dd>
             </div>
             <div>
@@ -85,7 +85,7 @@ export default function AboutPage() {
               </dd>
             </div>
             <p className="font-serif text-[1.2rem] leading-relaxed text-ink italic sm:col-span-2">
-              Good writing needs both. The ampersand in our name, set in red, is where they meet.
+              Good writing needs both. The ampersand in our name, set in peach, is where they meet.
             </p>
           </dl>
         </section>

@@ -26,7 +26,7 @@ export function NotificationList({ items, compact = false }: { items: Notificati
             <Link to={href} className={cn('flex items-start gap-3 transition-colors hover:bg-paper-raised', compact ? 'py-3' : 'px-2 py-4')}>
               <span className="relative shrink-0">
                 <Avatar name={n.actor.name} src={n.actor.avatarUrl} size={compact ? 'sm' : 'md'} alt="" />
-                <span className="absolute -right-1 -bottom-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-paper text-accent ring-1 ring-rule">
+                <span className="absolute -right-1 -bottom-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-paper text-accent-text ring-1 ring-rule">
                   <Icon size={11} aria-hidden="true" fill={n.type === 'like' ? 'currentColor' : 'none'} />
                 </span>
               </span>
@@ -37,7 +37,7 @@ export function NotificationList({ items, compact = false }: { items: Notificati
                   <time dateTime={n.createdAt}>{timeAgo(n.createdAt)}</time>
                 </span>
               </span>
-              {n.unread && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-label="Unread" />}
+              {n.unread && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-text" aria-label="Unread" />}
             </Link>
           </li>
         );

@@ -50,10 +50,10 @@ export default function DashboardPage() {
     <>
       <title>Your stories · INK & SOUL</title>
       <div className="container-page pt-12 md:pt-16">
-        <header className="flex flex-col gap-6 border-b border-rule pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <header className="flex flex-col gap-6 border-b-2 border-ink pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow text-ink-muted">Dashboard</p>
-            <h1 className="mt-3 font-serif text-headline-xl font-medium text-ink">
+            <p className="eyebrow inline-block bg-accent px-3 py-1.5 text-accent-ink">Dashboard</p>
+            <h1 className="mt-4 font-serif text-display font-medium text-ink">
               {profile ? `Good to see you, ${profile.name.split(' ')[0]}.` : 'Your stories'}
             </h1>
           </div>
@@ -65,11 +65,12 @@ export default function DashboardPage() {
         </header>
 
         <div className="lg:grid lg:grid-cols-12 lg:gap-12">
-          <nav aria-label="Dashboard sections" className="sticky top-16 z-10 -mx-5 border-b border-rule bg-paper/95 px-5 backdrop-blur-md md:-mx-8 md:px-8 lg:top-24 lg:col-span-3 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:pt-10 xl:col-span-2">
+          <nav aria-label="Dashboard sections" className="sticky top-16 z-10 -mx-5 border-b border-rule bg-paper px-5 md:-mx-8 md:px-8 lg:top-24 lg:col-span-3 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:pt-10 xl:col-span-2">
             <ul className="scrollbar-none flex gap-5 overflow-x-auto py-3 lg:flex-col lg:gap-1 lg:py-0">
-              {SECTIONS.map((sec) => (
+              {SECTIONS.map((sec, i) => (
                 <li key={sec.id}>
-                  <a href={`#${sec.id}`} className="block font-sans text-sm whitespace-nowrap text-ink-muted transition-colors hover:text-ink lg:rounded-sm lg:px-3 lg:py-2 lg:hover:bg-ink/[0.05]">
+                  <a href={`#${sec.id}`} className="flex items-baseline gap-2 py-2 font-sans text-sm whitespace-nowrap text-ink-muted transition-colors hover:bg-accent hover:text-accent-ink lg:px-3">
+                    <span className="hidden font-mono text-[0.68rem] opacity-60 numerals lg:inline" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     {sec.label}
                   </a>
                 </li>
@@ -83,10 +84,10 @@ export default function DashboardPage() {
           {stats.isError ? (
             <QueryError compact error={stats.error} onRetry={() => stats.refetch()} />
           ) : (
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-rule bg-rule md:grid-cols-3 lg:grid-cols-6">
+            <dl className="grid grid-cols-2 border-t-2 border-ink md:grid-cols-3 lg:grid-cols-6">
               <StatTile icon={<FileText size={16} />} label="Published" value={stats.data?.published} />
               <StatTile icon={<PenLine size={16} />} label="Drafts" value={stats.data?.drafts} />
-              <StatTile icon={<Eye size={16} />} label="Total reads" value={stats.data?.totalViews} />
+              <StatTile icon={<Eye size={16} />} label="Total reads" value={stats.data?.totalViews} lead />
               <StatTile icon={<Heart size={16} />} label="Likes" value={stats.data?.totalLikes} />
               <StatTile icon={<MessageCircle size={16} />} label="Responses" value={stats.data?.totalComments} />
               <StatTile icon={<Users size={16} />} label="Followers" value={stats.data?.followers} />
@@ -97,9 +98,9 @@ export default function DashboardPage() {
         <AnalyticsSection />
 
         <section id="stories" aria-labelledby="stories-heading" className="mt-14 scroll-mt-32">
-          <div className="flex flex-col gap-4 border-t-2 border-ink pt-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 id="stories-heading" className="eyebrow text-ink">Manage stories</h2>
-            <div role="tablist" aria-label="Filter stories" className="flex gap-5">
+          <div className="flex flex-col gap-4 border-t-2 border-ink sm:flex-row sm:items-start sm:justify-between">
+            <h2 id="stories-heading" className="eyebrow -mt-px inline-block bg-accent px-3 py-1.5 text-accent-ink">Manage stories</h2>
+            <div role="tablist" aria-label="Filter stories" className="flex gap-1 sm:mt-1">
               {(['all', 'published', 'draft'] as const).map((f) => (
                 <button
                   key={f}
@@ -108,11 +109,11 @@ export default function DashboardPage() {
                   aria-selected={filter === f}
                   onClick={() => setParams(f === 'all' ? {} : { status: f }, { replace: true })}
                   className={cn(
-                    'font-sans text-sm font-medium capitalize transition-colors',
-                    filter === f ? 'text-ink underline decoration-accent decoration-2 underline-offset-[6px]' : 'text-ink-muted hover:text-ink',
+                    'px-2 py-1 font-sans text-sm font-medium capitalize transition-colors',
+                    filter === f ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:bg-accent-soft hover:text-ink',
                   )}
                 >
-                  {f === 'draft' ? 'Drafts' : f} <span className="text-ink-faint numerals">{counts[f]}</span>
+                  {f === 'draft' ? 'Drafts' : f} <span className="font-mono text-[0.72rem] opacity-70 numerals">{counts[f]}</span>
                 </button>
               ))}
             </div>
@@ -154,9 +155,9 @@ function AnalyticsSection() {
   const { data, isLoading, isError, error, refetch } = useAnalytics(days);
   return (
     <section id="analytics" aria-labelledby="analytics-heading" className="mt-14 scroll-mt-32">
-      <div className="flex items-center justify-between border-t-2 border-ink pt-3">
-        <h2 id="analytics-heading" className="eyebrow text-ink">Reads & likes</h2>
-        <div role="radiogroup" aria-label="Time range" className="flex gap-4 font-sans text-[0.8125rem]">
+      <div className="flex items-start justify-between border-t-2 border-ink">
+        <h2 id="analytics-heading" className="eyebrow -mt-px inline-block bg-accent px-3 py-1.5 text-accent-ink">Reads & likes</h2>
+        <div role="radiogroup" aria-label="Time range" className="mt-1 flex gap-1">
           {[7, 30, 90].map((d) => (
             <button
               key={d}
@@ -164,7 +165,7 @@ function AnalyticsSection() {
               role="radio"
               aria-checked={days === d}
               onClick={() => setDays(d)}
-              className={cn('font-medium transition-colors', days === d ? 'text-ink underline decoration-accent decoration-2 underline-offset-[6px]' : 'text-ink-muted hover:text-ink')}
+              className={cn('px-2 py-1 font-mono text-[0.75rem] transition-colors', days === d ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:bg-accent-soft hover:text-ink')}
             >
               {d} days
             </button>
@@ -191,9 +192,9 @@ function ActivitySection() {
   const items = data?.items.slice(0, 6) ?? [];
   return (
     <section id="activity" aria-labelledby="activity-heading" className="mt-14 scroll-mt-32">
-      <div className="flex items-center justify-between border-t-2 border-ink pt-3">
-        <h2 id="activity-heading" className="eyebrow text-ink">Recent activity</h2>
-        <Link to="/notifications" className="font-sans text-[0.8125rem] font-medium text-ink-muted hover:text-ink">
+      <div className="flex items-start justify-between border-t-2 border-ink">
+        <h2 id="activity-heading" className="eyebrow -mt-px inline-block bg-accent px-3 py-1.5 text-accent-ink">Recent activity</h2>
+        <Link to="/notifications" className="mt-1.5 font-sans text-[0.8125rem] font-medium text-ink-muted hover:text-accent-text">
           All notifications
         </Link>
       </div>
@@ -212,13 +213,15 @@ function ActivitySection() {
   );
 }
 
-function StatTile({ icon, label, value }: { icon: ReactNode; label: string; value: number | undefined }) {
+function StatTile({ icon, label, value, lead = false }: { icon: ReactNode; label: string; value: number | undefined; lead?: boolean }) {
   return (
-    <div className="bg-paper p-5">
-      <dt className="flex items-center gap-2 font-sans text-xs text-ink-muted">
+    <div className={cn('border-b border-rule p-5 lg:border-r lg:last:border-r-0', lead ? 'bg-accent text-accent-ink' : 'bg-paper')}>
+      <dt className={cn('flex items-center gap-2 font-mono text-[0.68rem] tracking-wider uppercase', lead ? 'text-accent-ink' : 'text-ink-muted')}>
         <span aria-hidden="true">{icon}</span> {label}
       </dt>
-      <dd className="mt-2 font-serif text-3xl text-ink numerals">{value === undefined ? <Skeleton className="h-8 w-16" /> : formatCount(value)}</dd>
+      <dd className="mt-3 font-serif text-[2.6rem] leading-none font-medium tracking-[-0.02em] numerals">
+        {value === undefined ? <Skeleton className="h-9 w-16" /> : formatCount(value)}
+      </dd>
     </div>
   );
 }
@@ -229,7 +232,7 @@ function StoriesTable({ stories }: { stories: ArticleSummary[] }) {
       {/* Desktop: a real table for screen readers and scanning */}
       <table className="hidden w-full border-collapse text-left md:table">
         <thead>
-          <tr className="border-b border-rule font-sans text-xs text-ink-muted">
+          <tr className="border-b border-ink font-mono text-[0.68rem] tracking-wider text-ink-muted uppercase">
             <th scope="col" className="py-3 pr-4 font-medium">Story</th>
             <th scope="col" className="px-4 py-3 font-medium">Status</th>
             <th scope="col" className="px-4 py-3 text-right font-medium">Reads</th>
@@ -240,9 +243,9 @@ function StoriesTable({ stories }: { stories: ArticleSummary[] }) {
         </thead>
         <tbody className="divide-y divide-rule">
           {stories.map((a) => (
-            <tr key={a.id} className="group transition-colors hover:bg-paper-raised">
+            <tr key={a.id} className="group transition-colors hover:bg-accent-soft">
               <td className="max-w-md py-4 pr-4">
-                <Link to={a.status === 'published' ? `/stories/${a.slug}` : `/write/${a.id}`} className="font-serif text-[1.08rem] leading-snug font-medium text-ink hover:text-accent">
+                <Link to={a.status === 'published' ? `/stories/${a.slug}` : `/write/${a.id}`} className="font-serif text-[1.08rem] leading-snug font-medium text-ink hover:text-accent-text">
                   {a.title || 'Untitled draft'}
                 </Link>
                 <p className="mt-1 font-sans text-xs text-ink-muted">
@@ -260,7 +263,7 @@ function StoriesTable({ stories }: { stories: ArticleSummary[] }) {
       </table>
 
       {/* Mobile: stacked cards */}
-      <ul className="divide-y divide-rule border-y border-rule md:hidden">
+      <ul className="divide-y divide-rule border-y border-ink md:hidden">
         {stories.map((a) => (
           <li key={a.id} className="flex items-start justify-between gap-3 py-4">
             <div className="min-w-0">
@@ -304,7 +307,7 @@ function StoryActions({ article }: { article: ArticleSummary }) {
   return (
     <>
       <Menu>
-        <MenuTrigger aria-label={`Actions for “${article.title || 'Untitled draft'}”`} className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted hover:bg-ink/[0.06] hover:text-ink">
+        <MenuTrigger aria-label={`Actions for “${article.title || 'Untitled draft'}”`} className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted hover:bg-accent-soft hover:text-ink">
           <MoreHorizontal size={18} />
         </MenuTrigger>
         <MenuContent>

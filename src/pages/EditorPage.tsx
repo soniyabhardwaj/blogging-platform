@@ -266,18 +266,18 @@ function EditorWorkspace({ initial, onCreated }: { initial: Article | null; onCr
   if (!editor) return <PageLoader label="Preparing the editor" />;
 
   return (
-    <div className="min-h-dvh bg-paper">
+    <div className={cn('min-h-dvh transition-colors duration-300', focusMode ? 'bg-paper' : 'bg-paper-sunken')}>
       <title>{`${draft.title || 'New story'} · Editor · INK & SOUL`}</title>
 
       {/* Top bar */}
       <header
         className={cn(
-          'sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-md transition-opacity duration-300',
+          'sticky top-0 z-30 border-b border-ink bg-paper transition-opacity duration-300',
           focusMode && 'opacity-0 hover:opacity-100 focus-within:opacity-100',
         )}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:px-6">
-          <Link to="/dashboard" className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1.5 font-sans text-sm text-ink-muted hover:text-ink">
+          <Link to="/dashboard" className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1.5 font-sans text-sm text-ink-muted hover:bg-accent-soft hover:text-ink">
             <ArrowLeft size={16} aria-hidden="true" />
             <span className="hidden sm:inline">Your stories</span>
           </Link>
@@ -286,7 +286,7 @@ function EditorWorkspace({ initial, onCreated }: { initial: Article | null; onCr
             <Logo />
           </div>
           <div className="ml-2 flex items-center gap-2 font-sans text-[0.8125rem] text-ink-muted" aria-live="polite">
-            <StatusBadge status={status} />
+            <span className="hidden sm:inline-flex"><StatusBadge status={status} /></span>
             <span className={cn('hidden items-center gap-1.5 md:inline-flex', saveState === 'error' && 'text-danger')}>
               {saveState === 'saving' && <Spinner size={12} />}
               {statusText}
@@ -334,7 +334,9 @@ function EditorWorkspace({ initial, onCreated }: { initial: Article | null; onCr
       </header>
 
       {/* Writing surface */}
-      <main id="main" className={cn('mx-auto max-w-[46rem] px-5 pb-40', focusMode ? 'pt-20' : 'pt-10 md:pt-14')}>
+      <main id="main" className={cn('mx-auto px-3 pb-40 md:px-5', focusMode ? 'max-w-[46rem] pt-20' : 'max-w-[52rem] pt-6 md:pt-10')}>
+        {/* The page: a white sheet on a peach-tinted desk. Focus mode drops the sheet. */}
+        <div className={cn(!focusMode && 'border border-rule bg-paper-raised px-5 py-8 sm:px-8 md:px-16 md:py-14')}>
         {mode === 'write' ? (
           <>
             <CoverEditor
@@ -363,13 +365,13 @@ function EditorWorkspace({ initial, onCreated }: { initial: Article | null; onCr
               className="mt-3 font-serif text-standfirst text-ink-muted italic"
               onEnter={() => editor.commands.focus('start')}
             />
-            <div className="mt-8 border-t border-rule pt-8">
+            <div className="mt-8 border-t border-ink pt-8">
               <EditorContent editor={editor} />
             </div>
           </>
         ) : (
           <article aria-label="Preview">
-            <p className="eyebrow mb-8 inline-flex items-center gap-2 rounded-full border border-dashed border-rule-strong px-3 py-1 text-ink-muted">
+            <p className="eyebrow mb-8 flex w-fit items-center gap-2 bg-accent px-3 py-1.5 text-accent-ink">
               Preview: this is how readers will see your story
             </p>
             {draft.coverUrl && (
@@ -393,16 +395,17 @@ function EditorWorkspace({ initial, onCreated }: { initial: Article | null; onCr
             </div>
           </article>
         )}
+        </div>
       </main>
 
       {/* Footer meta */}
       <footer
         className={cn(
-          'fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-paper/95 backdrop-blur-md transition-opacity duration-300',
+          'fixed inset-x-0 bottom-0 z-20 border-t border-ink bg-paper transition-opacity duration-300',
           focusMode && 'opacity-0 hover:opacity-100',
         )}
       >
-        <div className="mx-auto flex h-11 max-w-6xl items-center justify-between px-4 font-sans text-xs text-ink-muted md:px-6">
+        <div className="mx-auto flex h-11 max-w-6xl items-center justify-between px-4 font-mono text-[0.6875rem] tracking-wide text-ink-muted uppercase md:px-6">
           <span className="numerals" aria-live="polite">
             {wordCount} {wordCount === 1 ? 'word' : 'words'} · {minutes} min read
           </span>
@@ -411,7 +414,7 @@ function EditorWorkspace({ initial, onCreated }: { initial: Article | null; onCr
             <kbd className="font-mono">Ctrl /</kbd> for shortcuts.
           </span>
           {focusMode && (
-            <button type="button" onClick={() => setFocusMode(false)} className="font-medium text-ink hover:text-accent">
+            <button type="button" onClick={() => setFocusMode(false)} className="font-medium text-ink hover:text-accent-text">
               Exit focus mode
             </button>
           )}
@@ -494,7 +497,7 @@ function CoverEditor({ coverUrl, coverAlt, onPick, onRemove }: { coverUrl: strin
       <button
         type="button"
         onClick={onPick}
-        className="mb-8 inline-flex items-center gap-2 rounded-sm px-2 py-1.5 font-sans text-sm text-ink-muted transition-colors hover:bg-ink/[0.05] hover:text-ink"
+        className="mb-8 inline-flex items-center gap-2 border border-dashed border-control px-3 py-1.5 font-sans text-sm text-ink-muted transition-colors hover:border-ink hover:bg-accent hover:text-accent-ink"
       >
         <ImagePlus size={16} aria-hidden="true" /> Add a cover image
       </button>
