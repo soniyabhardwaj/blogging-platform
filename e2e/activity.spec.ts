@@ -54,11 +54,11 @@ test('notifications: likes, responses and follows from other people appear, then
 });
 
 test('profiles list followers and following', async ({ page, consoleErrors }) => {
-  await page.goto('/writers/lenamarsh');
+  await page.goto('/writers/ananyamehta');
   await page.getByRole('tab', { name: /Followers/ }).click();
   await expect(page).toHaveURL(/tab=followers/);
-  await expect(page.getByRole('link', { name: 'Nora Whitfield' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Diya Sharma' })).toBeVisible();
   await page.getByRole('tab', { name: /Following/ }).click();
-  await expect(page.getByRole('link', { name: 'Adaeze Nwosu' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ishita Banerjee' })).toBeVisible();
   expect(consoleErrors).toEqual([]);
 });

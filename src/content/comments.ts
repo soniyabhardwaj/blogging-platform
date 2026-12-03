@@ -17,7 +17,7 @@ export const SEED_COMMENTS: SeedComment[] = [
     articleId: 'a-slow-internet',
     authorId: 'u-ines',
     parentId: 'c-1',
-    body: 'Thank you, Nora. I would love to see that page if you ever share it. Links pages are the most underrated form of writing on the web.',
+    body: 'Thank you, Diya. I would love to see that page if you ever share it. Links pages are the most underrated form of writing on the web.',
     createdAt: '2026-11-27T10:03:00.000Z',
   },
   {

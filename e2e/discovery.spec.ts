@@ -9,9 +9,9 @@ test('search finds stories by keyword, writer and tag, and syncs to the URL', as
   await expect(page.getByRole('heading', { name: 'Notes on Choosing a Typeface for the Screen' })).toBeVisible();
 
   // Author name
-  await search.fill('Priya');
+  await search.fill('Kavya');
   await expect(page.getByRole('heading', { name: 'The First Ten Customers Will Not Find You' })).toBeVisible();
-  await expect(page.getByText(/stories? matching “Priya”/)).toBeVisible();
+  await expect(page.getByText(/stories? matching “Kavya”/)).toBeVisible();
 
   // Body keyword
   await search.fill('onion');

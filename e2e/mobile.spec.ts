@@ -14,7 +14,7 @@ test('mobile menu navigates and shows auth actions', async ({ page, consoleError
 });
 
 test('pages have no horizontal overflow on a phone', async ({ page, consoleErrors }) => {
-  for (const path of ['/', '/explore', '/stories/the-boring-database-is-the-one-that-wins', '/writers/lenamarsh', '/topics', '/about', '/contact', '/login', '/signup']) {
+  for (const path of ['/', '/explore', '/stories/the-boring-database-is-the-one-that-wins', '/writers/ananyamehta', '/topics', '/about', '/contact', '/login', '/signup']) {
     await page.goto(path);
     await expect(page.locator('h1').first()).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

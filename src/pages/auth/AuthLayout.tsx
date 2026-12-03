@@ -30,7 +30,7 @@ export function AuthLayout({ eyebrow, title, subtitle, children, footer }: AuthL
             “A good essay asks you to stay. It rewards rereading.”
           </blockquote>
           <figcaption className="border-t border-accent-ink pt-4 font-mono text-[0.72rem] tracking-wide uppercase">
-            Inès Carvalho · In Praise of the Slow Internet
+            Meera Nair · In Praise of the Slow Internet
           </figcaption>
         </figure>
       </aside>

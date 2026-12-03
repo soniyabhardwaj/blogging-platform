@@ -21,13 +21,13 @@ test('like, bookmark and follow persist across reloads', async ({ page, consoleE
   await page.getByRole('button', { name: 'Save for later' }).first().click();
   await expect(page.getByText('Saved to your reading list.')).toBeVisible();
 
-  await page.getByRole('button', { name: /^Follow\s+Priya Raman/ }).first().click();
-  await expect(page.getByText('You’re now following Priya Raman.')).toBeVisible();
+  await page.getByRole('button', { name: /^Follow\s+Kavya Reddy/ }).first().click();
+  await expect(page.getByText('You’re now following Kavya Reddy.')).toBeVisible();
 
   await page.reload();
   await expect(page.getByRole('button', { name: `Unlike story, ${before + 1} likes` }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Remove from saved' }).first()).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Following\s+Priya Raman/ }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Following\s+Kavya Reddy/ }).first()).toBeVisible();
 
   await page.goto('/saved');
   await expect(page.getByRole('heading', { name: 'The First Ten Customers Will Not Find You' })).toBeVisible();
@@ -52,8 +52,8 @@ test('comments: post, reply, edit and delete', async ({ page, consoleErrors }) =
   const mine = responses.getByRole('article', { name: 'Response from Mara Quill' }).last();
   await expect(mine).toContainText('Doing things that don’t scale');
 
-  const julian = responses.getByRole('article', { name: 'Response from Julian Reyes' });
-  await julian.getByRole('button', { name: 'Reply' }).click();
+  const karan = responses.getByRole('article', { name: 'Response from Karan Desai' });
+  await karan.getByRole('button', { name: 'Reply' }).click();
   const replyBox = responses.getByLabel('Write a reply');
   await replyBox.fill('Completely agree with this.');
   await replyBox.locator('xpath=ancestor::form').getByRole('button', { name: 'Reply' }).click();

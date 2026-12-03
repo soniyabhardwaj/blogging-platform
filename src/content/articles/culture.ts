@@ -52,7 +52,7 @@ export const cultureArticles: SeedArticle[] = [
     coverAlt: 'A curved wall of tall bookshelves in a modern public library',
     publishedAt: '2026-11-09T09:30:00.000Z',
     html: `
-<p>On a wet Tuesday afternoon, the main reading room of the Lisbon municipal library holds a remarkable cross-section of the city. Students with laptops. Retirees with newspapers. A man repairing a radio with a tiny screwdriver. Two teenagers sharing headphones and a graphic novel. A young mother whose toddler is asleep in a pushchair beside the poetry shelves.</p>
+<p>On a wet Tuesday afternoon, the main reading room of the public library in Kochi holds a remarkable cross-section of the city. Students with laptops. Retirees with newspapers. A man repairing a radio with a tiny screwdriver. Two teenagers sharing headphones and a graphic novel. A young mother whose toddler is asleep in a pushchair beside the poetry shelves.</p>
 <p>Nobody is buying anything. Nobody is being asked to.</p>
 <h2>The third place that survived</h2>
 <p>Sociologists use the phrase "third place" to describe somewhere that is neither home nor work, where people gather informally: the café, the pub, the barber shop. Many of these have become more expensive, more rushed, or simply gone. The library is one of the few that remains genuinely free, warm and open to everyone.</p>
